@@ -12,14 +12,14 @@ buildPythonPackage {
   # Fork of jslorrma/litellm-codex-oauth-provider: implements OAuth access-token
   # refresh and live model discovery (upstream stubs refresh and hard-codes stale
   # model names). No tagged releases, so pin the commit.
-  version = "0.3.1-unstable-2026-10-15";
+  version = "0.3.1-unstable-2026-10-16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mkg20001";
     repo = "litellm-codex-oauth-provider";
-    rev = "888d6008496df16e586410943984ef7c6211290b";
-    hash = "sha256-A+/XuUBzvJFbxAw2bzfT+2EvHh0CF8uZUILpMq4sjXE=";
+    rev = "9b48b944e08f33eb32a8684274914535746d83c7";
+    hash = "sha256-uTUkxE1+CqJcGxl3rEWjJYj55XDb0PEu58RZZWqNk4g=";
   };
 
   build-system = [ hatchling ];
