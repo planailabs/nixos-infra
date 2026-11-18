@@ -922,11 +922,11 @@
         "xzar": "xzar"
       },
       "locked": {
-        "lastModified": 1794784114,
-        "narHash": "sha256-b1LxZP9frjshq5X+CKJhyU/bEGteuizRSxwqhCgXK+8=",
+        "lastModified": 1794957026,
+        "narHash": "sha256-tQNWWSFjW/gsbQf79rfcEC4gasp8s+PdPHv8/UBEVsc=",
         "ref": "refs/heads/trunk",
-        "rev": "9476a44dafacdc7a5a1ae80c7668dac3fe8036bf",
-        "revCount": 336,
+        "rev": "8762f14ba5720604ee4047750a99345b4d3ee52b",
+        "revCount": 350,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/harbor"
