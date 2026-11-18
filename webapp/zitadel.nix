@@ -32,6 +32,15 @@ in
         BaseURI = "https://${domain}/ui/v2/login";
       };
       DefaultInstance.Features.ConsoleUseV2UserApi = true;
+      # Length only, like logos' (logos/zitadel.nix has the why and the call
+      # for the live instance).
+      DefaultInstance.PasswordComplexityPolicy = {
+        MinLength = 16;
+        HasLowercase = false;
+        HasUppercase = false;
+        HasNumber = false;
+        HasSymbol = false;
+      };
       Database.postgres = {
         Host = "/run/postgresql";
         Port = 5432;

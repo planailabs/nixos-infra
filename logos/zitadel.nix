@@ -87,6 +87,25 @@ in
           BaseURI = "https://${domain}/ui/v2/login";
         };
         DefaultInstance.Features.ConsoleUseV2UserApi = true;
+        # Passwords only have to be long (xkcd 936): no required digits,
+        # capitals or symbols. The cloud console makes and suggests four or
+        # more dictionary words (EFF long list, at least 24 characters) for
+        # sign-ups, accounts on its sign-in page and resets — which a policy
+        # asking for character classes would refuse. Seeds a new instance;
+        # the live one needs, with the instance-admin PAT, BEFORE a console
+        # that generates word passwords is deployed:
+        #   PUT /admin/v1/policies/password/complexity
+        #     {"minLength": 16, "hasLowercase": false, "hasUppercase": false,
+        #      "hasNumber": false, "hasSymbol": false}
+        # An org with a password policy of its own keeps it; check
+        # GET /management/v1/policies/password/complexity per org (isDefault).
+        DefaultInstance.PasswordComplexityPolicy = {
+          MinLength = 16;
+          HasLowercase = false;
+          HasUppercase = false;
+          HasNumber = false;
+          HasSymbol = false;
+        };
         Database.postgres = {
           Host = "/run/postgresql";
           Port = 5432;
