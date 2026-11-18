@@ -92,13 +92,13 @@ in
         # more dictionary words (EFF long list, at least 24 characters) for
         # sign-ups, accounts on its sign-in page and resets — which a policy
         # asking for character classes would refuse. Seeds a new instance;
-        # the live one needs, with the instance-admin PAT, BEFORE a console
-        # that generates word passwords is deployed:
+        # the live one was set on 2026-11-18 with the console's service user
+        # (IAM_OWNER), as was id.webapp.agency's (its console_pat):
         #   PUT /admin/v1/policies/password/complexity
         #     {"minLength": 16, "hasLowercase": false, "hasUppercase": false,
         #      "hasNumber": false, "hasSymbol": false}
-        # An org with a password policy of its own keeps it; check
-        # GET /management/v1/policies/password/complexity per org (isDefault).
+        # An org with a password policy of its own keeps it; none had one then
+        # (GET /management/v1/policies/password/complexity per org: isDefault).
         DefaultInstance.PasswordComplexityPolicy = {
           MinLength = 16;
           HasLowercase = false;
