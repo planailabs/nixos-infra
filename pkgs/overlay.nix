@@ -28,13 +28,48 @@ let
       CARGO_EOF
     '';
   };
+
+  # Login v2 themed at build time: NEXT_PUBLIC_THEME_* are read by `next build`,
+  # and themes/<name>.css goes after the login's own styles.
+  zitadelLoginTheme = name: env: extraPostPatch: final.zitadel-login.overrideAttrs (old: {
+    env = old.env // env;
+    postPatch = old.postPatch + ''
+      cat ${./zitadel-login/themes + "/${name}.css"} >> apps/login/src/styles/globals.scss
+    '' + extraPostPatch;
+  });
+  interFont = prev.fetchurl {
+    url = "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz";
+    hash = "sha256-0mcQ3TjnIXSEodR+52wCSXfsVQVIh28m0G7RhErwmhQ=";
+  };
+  poppinsFont = prev.fetchurl {
+    url = "https://registry.npmjs.org/@fontsource/poppins/-/poppins-5.3.0.tgz";
+    hash = "sha256-9HebsSrKqgfcfdjagqsPYVFf6i8wZkU196JJ7rDdW88=";
+  };
 in {
   # Login v2 with plan.ai's patches (pkgs/zitadel-login/README.md).
   zitadel-login = prev.zitadel-login.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
       ./zitadel-login/0001-login-require-acceptance-of-the-terms-of-service-and.patch
     ];
+    # Next's standalone output leaves out public/: favicon, checkbox.svg (the
+    # tick of a checked box) and the themes' fonts 404 without it.
+    postInstall = (old.postInstall or "") + ''
+      cp -r apps/login/public $out/share/zitadel-login/apps/login/
+    '';
   });
+  # The same login in a site's look (pkgs/zitadel-login/README.md).
+  zitadel-login-webapp = zitadelLoginTheme "webapp" {
+    NEXT_PUBLIC_THEME_ROUNDNESS = "full";
+    NEXT_PUBLIC_THEME_APPEARANCE = "flat";
+  } ''
+    mkdir -p apps/login/public/fonts
+    tar -xzOf ${interFont} package/files/inter-latin-wght-normal.woff2 > apps/login/public/fonts/inter-latin-wght-normal.woff2
+    tar -xzOf ${poppinsFont} package/files/poppins-latin-600-normal.woff2 > apps/login/public/fonts/poppins-latin-600-normal.woff2
+  '';
+  zitadel-login-plan-ai = zitadelLoginTheme "plan-ai" {
+    NEXT_PUBLIC_THEME_ROUNDNESS = "mid";
+    NEXT_PUBLIC_THEME_APPEARANCE = "flat";
+  } "";
 
   sanoid = prev.sanoid.overrideAttrs(_: {
     # patches = [ ./sanoid.patch ];

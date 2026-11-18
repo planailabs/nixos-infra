@@ -12,6 +12,9 @@ in
 {
   imports = [ ../modules/zitadel-login.nix "${inputs.self.private}/webapp-login.nix" ];
 
+  # In the look of the.webapp.agency.
+  services.zitadel-login.package = pkgs.zitadel-login-webapp;
+
   services.zitadel = {
     tlsMode = "external";
     masterKeyFile = "/run/credentials/zitadel.service/masterkey";

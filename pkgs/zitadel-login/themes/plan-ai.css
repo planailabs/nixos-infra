@@ -1,0 +1,89 @@
+/* plan.ai (~/plan-ai/plan-ai-cloud/design/assets/input.css): orange, cream canvas, hairlines, no shadows.
+   Appended to apps/login/src/styles/globals.scss by pkgs/overlay.nix. System fonts, as the design uses. */
+
+/* The branding policy's palette is written as inline styles on <html> (helpers/colors.ts): !important wins over it. */
+:root {
+  --pa-line: #e0dcd1;
+  --pa-line-dark: #344050;
+
+  --theme-light-background-400: #faf7f0 !important; /* chrome */
+  --theme-light-background-500: #ffffff !important; /* card */
+  --theme-light-background-600: #f0ede4 !important; /* canvas */
+  --theme-light-text-500: #161a22 !important;
+  --theme-light-text-secondary-500: #686a6e !important;
+  --theme-light-primary-200: #f6e6db !important;
+  --theme-light-primary-300: #fdba74 !important;
+  --theme-light-primary-400: #c2410c !important; /* hover */
+  --theme-light-primary-500: #ea580c !important;
+  --theme-light-primary-contrast-300: #161a22 !important;
+  --theme-light-primary-contrast-500: #ffffff !important;
+  --theme-light-warn-400: #b91c1c !important;
+  --theme-light-warn-500: #dc2626 !important;
+
+  --theme-dark-background-400: #161e29 !important; /* chrome */
+  --theme-dark-background-500: #1c2735 !important; /* card */
+  --theme-dark-background-600: #0b0f15 !important; /* canvas */
+  --theme-dark-text-500: #e8edf5 !important;
+  --theme-dark-text-secondary-500: #bcc2cc !important;
+  --theme-dark-primary-300: #fdba74 !important;
+  --theme-dark-primary-400: #ea580c !important;
+  --theme-dark-primary-500: #f97316 !important;
+  --theme-dark-primary-contrast-300: #0b0f15 !important;
+  --theme-dark-primary-contrast-500: #ffffff !important;
+  --theme-dark-warn-400: #ef4444 !important;
+  --theme-dark-warn-500: #f87171 !important;
+
+  /* Cards are rounded-xl in the design (NEXT_PUBLIC_THEME_ROUNDNESS=mid gives cards rounded-lg). */
+  --radius-lg: 0.75rem;
+}
+
+html {
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter Tight", Inter, system-ui, sans-serif !important;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0b0f15;
+}
+
+.dark h1 {
+  color: #ffffff;
+}
+
+/* .btn: medium weight; cards and buttons get hairlines, not shadows. */
+button.leading-36px {
+  font-weight: 500;
+}
+
+.rounded-lg.border {
+  border-color: var(--pa-line) !important;
+  box-shadow: none !important;
+}
+
+.dark .rounded-lg.border {
+  border-color: var(--pa-line-dark) !important;
+}
+
+/* Wordmark where the branding policy has no logo (an empty logo row). */
+.space-y-8 > .relative.flex-row.justify-center:empty::before {
+  content: "plan";
+  font: 700 22px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter Tight", Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: #0b0f15;
+}
+
+.space-y-8 > .relative.flex-row.justify-center:empty::after {
+  content: ".ai";
+  font: 700 22px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter Tight", Inter, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: #ea580c;
+}
+
+.dark .space-y-8 > .relative.flex-row.justify-center:empty::before {
+  color: #ffffff;
+}
+
+.dark .space-y-8 > .relative.flex-row.justify-center:empty::after {
+  color: #f97316;
+}

@@ -15,6 +15,9 @@ let
   port = 8098;
 in
 {
+  # A themed build per site: pkgs.zitadel-login-webapp, pkgs.zitadel-login-plan-ai (pkgs/overlay.nix).
+  options.services.zitadel-login.package = lib.mkPackageOption pkgs "zitadel-login" { };
+
   config = lib.mkIf zitadel.enable {
     systemd.services.zitadel-login = {
       description = "ZITADEL login (v2)";
@@ -31,7 +34,7 @@ in
         NEXT_TELEMETRY_DISABLED = "1";
       };
       serviceConfig = {
-        ExecStart = lib.getExe pkgs.zitadel-login;
+        ExecStart = lib.getExe config.services.zitadel-login.package;
         EnvironmentFile = "/etc/zitadel-login/env";
         DynamicUser = true;
         Restart = "on-failure";

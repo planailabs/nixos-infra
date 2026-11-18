@@ -28,3 +28,19 @@ Datenschutzerklärung) before a sign-in completes, again whenever they change.
 To change: work on the `plan-ai/legal-acceptance` branch of a zitadel checkout
 (`git am` this onto the tag), `pnpm exec vitest --run` in `apps/login`, then
 `git format-patch -1 -o <here>`.
+
+## Themes
+
+`zitadel-login-webapp` (id.webapp.agency, in the look of `the.webapp.agency`) and
+`zitadel-login-plan-ai` (id.plan.ai, `plan-ai-cloud/design`) are the patched login
+built with `themes/<name>.css` appended to `apps/login/src/styles/globals.scss` and
+the theme's `NEXT_PUBLIC_THEME_*` (build-time, see `apps/login/THEME_CUSTOMIZATION.md`).
+Hosts pick one with `services.zitadel-login.package`.
+
+- The CSS sets the login's palette variables with `!important`, so the branding
+  policy's colors are ignored by these builds; its logo still wins over the CSS
+  wordmark (shown only in an empty logo row).
+- webapp's Inter and Poppins come from fontsource on npm into `public/fonts`;
+  plan.ai uses the system font stack, as its design does.
+- To try one: append the CSS in a checkout, `next dev` with the theme's env and
+  `ZITADEL_API_URL`, `CUSTOM_REQUEST_HEADERS` and the PAT of the instance.

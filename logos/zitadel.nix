@@ -11,6 +11,9 @@ in
   imports = [ ../modules/zitadel-login.nix "${inputs.self.private}/logos-login.nix" ];
 
   config = mkIf cfg.enable {
+    # In the look of plan.ai's apps (plan-ai-cloud/design).
+    services.zitadel-login.package = pkgs.zitadel-login-plan-ai;
+
     services.zitadel = {
       tlsMode = "external";
       masterKeyFile = "/run/credentials/zitadel.service/masterkey";

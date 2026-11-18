@@ -1,0 +1,114 @@
+/* the.webapp.agency (~/the.webapp.agency/src/styles/tokens.css, Button.astro, Logo.astro).
+   Appended to apps/login/src/styles/globals.scss by pkgs/overlay.nix; fonts in public/fonts. */
+
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/ui/v2/login/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/ui/v2/login/fonts/poppins-latin-600-normal.woff2") format("woff2");
+}
+
+/* The branding policy's palette is written as inline styles on <html> (helpers/colors.ts): !important wins over it. */
+:root {
+  --twa-display: "Poppins", "Inter", sans-serif;
+
+  --theme-light-background-400: #f6f6f6 !important;
+  --theme-light-background-500: #fcfcfc !important; /* card */
+  --theme-light-background-600: #ebebeb !important; /* page */
+  --theme-light-text-500: #222222 !important;
+  --theme-light-text-secondary-500: #5a5a5a !important;
+  --theme-light-primary-200: #e2d9fc !important;
+  --theme-light-primary-300: #b9a6f5 !important;
+  --theme-light-primary-400: #6a48d2 !important; /* hover: accent 88% + black */
+  --theme-light-primary-500: #7852ee !important;
+  --theme-light-primary-contrast-300: #111111 !important;
+  --theme-light-primary-contrast-500: #ffffff !important;
+  --theme-light-warn-400: #b42323 !important;
+  --theme-light-warn-500: #c62828 !important;
+
+  --theme-dark-background-400: #242424 !important;
+  --theme-dark-background-500: #1e1e1e !important; /* card */
+  --theme-dark-background-600: #121212 !important; /* page */
+  --theme-dark-text-500: #dadada !important;
+  --theme-dark-text-secondary-500: #9a9a9a !important;
+  --theme-dark-primary-300: #b9a6f5 !important;
+  --theme-dark-primary-400: #6a48d2 !important;
+  --theme-dark-primary-500: #7852ee !important;
+  --theme-dark-primary-contrast-300: #111111 !important;
+  --theme-dark-primary-contrast-500: #ffffff !important;
+  --theme-dark-warn-400: #ff8a80 !important;
+  --theme-dark-warn-500: #ff6b6b !important;
+
+  /* NEXT_PUBLIC_THEME_ROUNDNESS=full: pill buttons and inputs, but the site's cards are 14px. */
+  --radius-3xl: 14px;
+}
+
+html {
+  font-family: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  line-height: 1.55;
+}
+
+h1 {
+  font-family: var(--twa-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.dark h1 {
+  color: #ffffff;
+}
+
+/* Links in text: the site's lighter accent on dark. */
+.dark .text-primary-dark-500 {
+  color: #b9a6f5;
+}
+
+/* Button.astro: uppercase, tracked, semibold pills (Button's own classes). */
+button.leading-36px {
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+
+/* Cards: no hairline in light, #2c2c2c in dark, no shadow. */
+.rounded-3xl {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.dark .rounded-3xl {
+  border-color: #2c2c2c !important;
+}
+
+/* Logo.astro wordmark, where the branding policy has no logo (an empty logo row). */
+.space-y-8 > .relative.flex-row.justify-center:empty::before {
+  content: "the.webapp.";
+  font: 600 19px/1 var(--twa-display);
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.space-y-8 > .relative.flex-row.justify-center:empty::after {
+  content: "agency";
+  font: 600 19px/1 var(--twa-display);
+  letter-spacing: -0.02em;
+  color: #7852ee;
+}
+
+.dark .space-y-8 > .relative.flex-row.justify-center:empty::before {
+  color: #ffffff;
+}
+
+.dark .space-y-8 > .relative.flex-row.justify-center:empty::after {
+  color: #b9a6f5;
+}
