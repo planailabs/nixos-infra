@@ -478,4 +478,11 @@ in
   security.acme.distributor-server = "https://acme.plan.ai";
 
   networking.hostName = "codex";
+
+  # Public IPv4 from 65.21.82.168/29, which atlas routes into incusbr0.
+  networking.interfaces.eth0.ipv4.addresses = [ { address = "65.21.82.172"; prefixLength = 32; } ];
+  # Beats the DHCP default route (metric 1024) so outgoing IPv4 leaves from the public address.
+  systemd.network.networks."40-eth0".routes = [
+    { Gateway = "10.0.0.1"; PreferredSource = "65.21.82.172"; Metric = 512; }
+  ];
 }
