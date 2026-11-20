@@ -55,6 +55,20 @@
       ansible.builtin.set_fact:
         state: "{{ (lookup('file', state_file, errors='ignore') or '{}') | from_json }}"
 
+    # Usernames unique per org (the org's domain is appended to login names):
+    # the same email can then exist in several orgs, e.g. a console customer's
+    # org and the partner org it signs up in with a social login.
+    - name: Instance domain policy
+      ansible.builtin.uri:
+        url: "{{ zitadel_url }}/admin/v1/policies/domain"
+        method: PUT
+        headers: "{{ zh }}"
+        body_format: json
+        body: { userLoginMustBeDomain: true, validateOrgDomains: false, smtpSenderAddressMatchesInstanceDomain: false }
+        status_code: [200, 400]   # 400: unchanged
+      register: domain_policy
+      changed_when: domain_policy.status == 200
+
     - name: The instance's own org (where the projects live)
       ansible.builtin.uri:
         url: "{{ zitadel_url }}/management/v1/orgs/me"
