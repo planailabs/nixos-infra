@@ -132,6 +132,22 @@
         app_name: "{{ app.host }}"
         grants: [OIDC_GRANT_TYPE_AUTHORIZATION_CODE, OIDC_GRANT_TYPE_REFRESH_TOKEN]
 
+    # harbor-pages (minipages repo) in the partner org, whose users alone sign in there
+    - ansible.builtin.include_tasks: tasks/project.yml
+      when: pages_domains | default({}) | length > 0
+      vars: { project_name: harbor-pages, project_key: pages_project_id, project_headers: "{{ zho }}" }
+
+    - name: harbor-pages sign-in clients, one per environment
+      ansible.builtin.include_tasks: tasks/oidc_app.yml
+      loop: "{{ pages_domains | default({}) | dict2items }}"
+      loop_control: { loop_var: page }
+      vars:
+        app_project_id: "{{ state.pages_project_id }}"
+        app_headers: "{{ zho }}"
+        app: { key: "pages_{{ page.key }}_login", host: "{{ page.value }}" }
+        app_name: "{{ page.value }}"
+        grants: [OIDC_GRANT_TYPE_AUTHORIZATION_CODE, OIDC_GRANT_TYPE_REFRESH_TOKEN]
+
     - name: The chat's token-exchange client
       ansible.builtin.include_tasks: tasks/oidc_app.yml
       vars:

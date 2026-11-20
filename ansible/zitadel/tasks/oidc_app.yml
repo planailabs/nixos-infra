@@ -1,10 +1,10 @@
-# An OIDC web client in the apps project, signing in at https://<host>/auth/zitadel/callback;
+# An OIDC web client in the apps project (or app_project_id, with app_headers for its org), signing in at https://<host>/auth/zitadel/callback;
 # state[app.key] = {client_id, client_secret}.
 - name: "Find client {{ app_name }}"
   ansible.builtin.uri:
-    url: "{{ zitadel_url }}/management/v1/projects/{{ state.apps_project_id }}/apps/_search"
+    url: "{{ zitadel_url }}/management/v1/projects/{{ app_project_id | default(state.apps_project_id) }}/apps/_search"
     method: POST
-    headers: "{{ zh }}"
+    headers: "{{ app_headers | default(zh) }}"
     body_format: json
     body: {}
   register: apps
@@ -15,9 +15,9 @@
 - name: "Make client {{ app_name }}"
   when: existing_app is none
   ansible.builtin.uri:
-    url: "{{ zitadel_url }}/management/v1/projects/{{ state.apps_project_id }}/apps/oidc"
+    url: "{{ zitadel_url }}/management/v1/projects/{{ app_project_id | default(state.apps_project_id) }}/apps/oidc"
     method: POST
-    headers: "{{ zh }}"
+    headers: "{{ app_headers | default(zh) }}"
     body_format: json
     body:
       name: "{{ app_name }}"
@@ -43,9 +43,9 @@
 - name: "New secret for client {{ app_name }}"
   when: existing_app is not none and not (state[app.key].client_secret | default(''))
   ansible.builtin.uri:
-    url: "{{ zitadel_url }}/management/v1/projects/{{ state.apps_project_id }}/apps/{{ existing_app.id }}/oidc_config/_generate_client_secret"
+    url: "{{ zitadel_url }}/management/v1/projects/{{ app_project_id | default(state.apps_project_id) }}/apps/{{ existing_app.id }}/oidc_config/_generate_client_secret"
     method: POST
-    headers: "{{ zh }}"
+    headers: "{{ app_headers | default(zh) }}"
     body_format: json
     body: {}
   register: new_secret

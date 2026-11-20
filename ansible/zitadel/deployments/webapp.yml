@@ -20,6 +20,10 @@ apps_project_name: webapp.agency apps
 console_domain: cms.webapp.agency
 agent_domain: agent.webapp.agency
 harbor_domain: harbor.webapp.agency     # empty: no Harbor clients, no harbor file
+# harbor-pages control UIs (minipages repo), environment → domain; state pages_<env>_login
+pages_domains:
+  staging: pages.thewebappagency.com
+  production: pages.webapp.agency
 
 # Who administers the console, chat and Harbor
 admin_emails: [maciej@plan.ai]
