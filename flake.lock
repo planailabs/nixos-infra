@@ -56,11 +56,11 @@
         "xzar": "xzar_5"
       },
       "locked": {
-        "lastModified": 1795028920,
-        "narHash": "sha256-tsVL8x8O75o+uz2ngHrF+OoUZfM+t8WolChjZXPc+cA=",
+        "lastModified": 1795074000,
+        "narHash": "sha256-ts7YgHIt6qlSK7uur57ztW7mRm7Yev5WRnyYnlifWN4=",
         "ref": "refs/heads/trunk",
-        "rev": "75d6159037cc89d4cb1da4d9eeedebb774ae941e",
-        "revCount": 824,
+        "rev": "fe53fcca84c56be1924c770c000e9f49f0b73395",
+        "revCount": 828,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/cms-agent"
       },
@@ -922,11 +922,11 @@
         "xzar": "xzar"
       },
       "locked": {
-        "lastModified": 1794957026,
-        "narHash": "sha256-tQNWWSFjW/gsbQf79rfcEC4gasp8s+PdPHv8/UBEVsc=",
+        "lastModified": 1795129768,
+        "narHash": "sha256-Uxqb/0kava5LAc/SnzQOH6HrLLcolvWntdU7fgmXnJo=",
         "ref": "refs/heads/trunk",
-        "rev": "8762f14ba5720604ee4047750a99345b4d3ee52b",
-        "revCount": 350,
+        "rev": "db9afc491cd951d1551fdcd145b2caa358c1f2c5",
+        "revCount": 351,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/harbor"
@@ -1563,11 +1563,11 @@
         "xzar": "xzar_9"
       },
       "locked": {
-        "lastModified": 1795049983,
-        "narHash": "sha256-bDe3xLMB91CDhrrIBBc6HgjdVauGRkrxs8pAd6Fv5i4=",
+        "lastModified": 1795074612,
+        "narHash": "sha256-bOGqoLNECAo+Q9gotn6VtlOT6OFT3ZkLeJErIN88/sY=",
         "ref": "refs/heads/trunk",
-        "rev": "00d1eee8829b9e9a25027bde0d0ae140979ccec2",
-        "revCount": 284,
+        "rev": "6ff6101e67d3ea4f3be3b5e9be1048f149d8159d",
+        "revCount": 285,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/cloud"
@@ -1932,11 +1932,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794995857,
-        "narHash": "sha256-XWidHsxcg0iQuGea4URxcPV3rY+dB595L3Xs2xFrsPo=",
+        "lastModified": 1795082704,
+        "narHash": "sha256-YK+6Nl8oR2Fhh3YO3DhBNCN7TmIGWw3tLhk25kfiWw4=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "6b05b928a40211beecaaa294e6f719aa2145a2a8",
+        "rev": "85d4adbbd952fcaf89fed3cb4ba540a4770d6e64",
         "type": "github"
       },
       "original": {
