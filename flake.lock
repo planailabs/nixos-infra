@@ -1563,11 +1563,11 @@
         "xzar": "xzar_9"
       },
       "locked": {
-        "lastModified": 1795150475,
-        "narHash": "sha256-mBFn5cv1yOEI0uAcBHGIRBIReU2a4dL3hdWtvHJmF4o=",
+        "lastModified": 1795215148,
+        "narHash": "sha256-jhJW8Tq+2Wfv3275S8WostvwBpH64llPRotvCeQZbnM=",
         "ref": "refs/heads/trunk",
-        "rev": "5a3a0de1a18b8bcc071bdadd750d3132558f6b64",
-        "revCount": 288,
+        "rev": "04119e100086fa0efcea1f24c94fd4d3b1c25915",
+        "revCount": 291,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/cloud"

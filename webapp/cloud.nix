@@ -10,6 +10,8 @@
 
   services.plan-ai-cloud = {
     enable = true;
+    # The console's own errors, spans and logs (Sentry project plan-ai-cloud).
+    sentryDsn = "https://8046385ebfedfd232b476afa04ab0805@o4511110586761216.ingest.de.sentry.io/4512466458312784";
     settings = {
       web.port = 7390;
 
