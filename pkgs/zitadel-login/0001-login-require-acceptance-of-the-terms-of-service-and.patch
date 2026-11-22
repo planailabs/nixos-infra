@@ -25,10 +25,10 @@ index a62062b..029a135 100644
      "sendLoginname"
    ],
 diff --git a/apps/login/locales/ar.json b/apps/login/locales/ar.json
-index 13b7f46..19d6da8 100644
+index d7f3d76..abf98b7 100644
 --- a/apps/login/locales/ar.json
 +++ b/apps/login/locales/ar.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "للتسجيل يجب عليك الموافقة على الشروط والأحكام",
      "termsOfService": "شروط الخدمة",
      "privacyPolicy": "سياسة الخصوصية",
@@ -37,10 +37,10 @@ index 13b7f46..19d6da8 100644
      "password": {
        "title": "تعيين كلمة المرور",
 diff --git a/apps/login/locales/de.json b/apps/login/locales/de.json
-index 76653ed..aa139f8 100644
+index 9ceb7f8..4e79991 100644
 --- a/apps/login/locales/de.json
 +++ b/apps/login/locales/de.json
-@@ -339,9 +339,10 @@
+@@ -340,9 +340,10 @@
      "description": "Erstellen Sie Ihr Zitadel-Konto.",
      "noMethodAvailableWarning": "Keine Authentifizierungsmethode verfügbar. Bitte wenden Sie sich an den Administrator.",
      "selectMethod": "Wählen Sie die Methode, mit der Sie sich authentifizieren möchten",
@@ -54,10 +54,10 @@ index 76653ed..aa139f8 100644
      "submit": "Weiter",
      "password": {
        "title": "Passwort festlegen",
-@@ -485,5 +486,15 @@
-     "tryagain": "Erneut versuchen",
-     "couldNotContinueSession": "Sitzung konnte nicht fortgesetzt werden - fehlende Benutzerinformationen",
-     "couldNotClearSession": "Die Sitzung konnte nicht beendet werden. Bitte versuchen Sie es erneut."
+@@ -488,5 +489,15 @@
+     "couldNotClearSession": "Die Sitzung konnte nicht beendet werden. Bitte versuchen Sie es erneut.",
+     "secondFactorRequired": "Bestätigen Sie zuerst Ihren zweiten Faktor, um eine neue Authentifizierungsmethode einzurichten.",
+     "authenticatorNotAllowed": "Diese Authentifizierungsmethode ist für Ihre Organisation nicht erlaubt."
 +  },
 +  "legal": {
 +    "title": "AGB und Datenschutzerklärung",
@@ -71,10 +71,10 @@ index 76653ed..aa139f8 100644
    }
  }
 diff --git a/apps/login/locales/en.json b/apps/login/locales/en.json
-index ed217ee..2d639d5 100644
+index 46ceb4e..6a0307a 100644
 --- a/apps/login/locales/en.json
 +++ b/apps/login/locales/en.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "To register you must agree to the terms and conditions",
      "termsOfService": "Terms of Service",
      "privacyPolicy": "Privacy Policy",
@@ -82,10 +82,10 @@ index ed217ee..2d639d5 100644
      "submit": "Continue",
      "password": {
        "title": "Set Password",
-@@ -486,5 +487,15 @@
-     "tryagain": "Try Again",
-     "couldNotContinueSession": "Could not continue with session - missing user information",
-     "couldNotClearSession": "Could not end the session. Please try again."
+@@ -489,5 +490,15 @@
+     "couldNotClearSession": "Could not end the session. Please try again.",
+     "secondFactorRequired": "Verify your second factor first to set up a new authentication method.",
+     "authenticatorNotAllowed": "This authentication method is not allowed for your organization."
 +  },
 +  "legal": {
 +    "title": "Terms and privacy policy",
@@ -99,10 +99,10 @@ index ed217ee..2d639d5 100644
    }
  }
 diff --git a/apps/login/locales/es.json b/apps/login/locales/es.json
-index da34601..a5faea0 100644
+index c63da6b..979e0ac 100644
 --- a/apps/login/locales/es.json
 +++ b/apps/login/locales/es.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Para registrarte debes aceptar los términos y condiciones",
      "termsOfService": "Términos de Servicio",
      "privacyPolicy": "Política de Privacidad",
@@ -111,10 +111,10 @@ index da34601..a5faea0 100644
      "password": {
        "title": "Establecer Contraseña",
 diff --git a/apps/login/locales/fr.json b/apps/login/locales/fr.json
-index 8dfa253..a0cfebb 100644
+index 719e82a..0254883 100644
 --- a/apps/login/locales/fr.json
 +++ b/apps/login/locales/fr.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Pour vous inscrire, vous devez accepter les conditions d'utilisation",
      "termsOfService": "Conditions d'utilisation",
      "privacyPolicy": "Politique de confidentialité",
@@ -123,10 +123,10 @@ index 8dfa253..a0cfebb 100644
      "password": {
        "title": "Définir un mot de passe",
 diff --git a/apps/login/locales/hu.json b/apps/login/locales/hu.json
-index 363d49c..116e39e 100644
+index 8a42084..2d33deb 100644
 --- a/apps/login/locales/hu.json
 +++ b/apps/login/locales/hu.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "A regisztrációhoz el kell fogadnod a felhasználási feltételeket",
      "termsOfService": "Felhasználási feltételek",
      "privacyPolicy": "Adatvédelmi irányelvek",
@@ -135,10 +135,10 @@ index 363d49c..116e39e 100644
      "password": {
        "title": "Jelszó beállítása",
 diff --git a/apps/login/locales/it.json b/apps/login/locales/it.json
-index 3764405..7c0b8eb 100644
+index a25907a..f371dfa 100644
 --- a/apps/login/locales/it.json
 +++ b/apps/login/locales/it.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Per registrarti devi accettare i termini e le condizioni",
      "termsOfService": "Termini di Servizio",
      "privacyPolicy": "Informativa sulla Privacy",
@@ -147,10 +147,10 @@ index 3764405..7c0b8eb 100644
      "password": {
        "title": "Imposta Password",
 diff --git a/apps/login/locales/ja.json b/apps/login/locales/ja.json
-index 9eb605d..7064641 100644
+index 9dc308e..8501004 100644
 --- a/apps/login/locales/ja.json
 +++ b/apps/login/locales/ja.json
-@@ -335,6 +335,7 @@
+@@ -336,6 +336,7 @@
      "agreeTo": "登録するには利用規約に同意する必要があります",
      "termsOfService": "利用規約",
      "privacyPolicy": "プライバシーポリシー",
@@ -159,10 +159,10 @@ index 9eb605d..7064641 100644
      "password": {
        "title": "パスワード設定",
 diff --git a/apps/login/locales/nl.json b/apps/login/locales/nl.json
-index e525eca..6a8403f 100644
+index 1279ca2..42a0371 100644
 --- a/apps/login/locales/nl.json
 +++ b/apps/login/locales/nl.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Om te registreren moet u akkoord gaan met de voorwaarden",
      "termsOfService": "Servicevoorwaarden",
      "privacyPolicy": "Privacybeleid",
@@ -171,10 +171,10 @@ index e525eca..6a8403f 100644
      "password": {
        "title": "Stel Wachtwoord in",
 diff --git a/apps/login/locales/pl.json b/apps/login/locales/pl.json
-index c348b38..aecd77a 100644
+index ad75ad2..ba5473f 100644
 --- a/apps/login/locales/pl.json
 +++ b/apps/login/locales/pl.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Aby się zarejestrować, musisz zaakceptować warunki korzystania",
      "termsOfService": "Regulamin",
      "privacyPolicy": "Polityka prywatności",
@@ -183,10 +183,10 @@ index c348b38..aecd77a 100644
      "password": {
        "title": "Ustaw hasło",
 diff --git a/apps/login/locales/pt.json b/apps/login/locales/pt.json
-index 3608567..5741602 100644
+index af12e91..8d1ca48 100644
 --- a/apps/login/locales/pt.json
 +++ b/apps/login/locales/pt.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Para se cadastrar, você deve concordar com os termos e condições",
      "termsOfService": "Termos de Serviço",
      "privacyPolicy": "Política de Privacidade",
@@ -195,10 +195,10 @@ index 3608567..5741602 100644
      "password": {
        "title": "Definir Senha",
 diff --git a/apps/login/locales/ru.json b/apps/login/locales/ru.json
-index c99b511..9c5d8f6 100644
+index 7c8fb67..88d16a7 100644
 --- a/apps/login/locales/ru.json
 +++ b/apps/login/locales/ru.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Для регистрации необходимо принять условия:",
      "termsOfService": "Условия использования",
      "privacyPolicy": "Политика конфиденциальности",
@@ -207,10 +207,10 @@ index c99b511..9c5d8f6 100644
      "password": {
        "title": "Установить пароль",
 diff --git a/apps/login/locales/tr.json b/apps/login/locales/tr.json
-index fd515cc..3485b11 100644
+index 1a99696..97fecd1 100644
 --- a/apps/login/locales/tr.json
 +++ b/apps/login/locales/tr.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Kayıt olmak için şartları ve koşulları kabul etmelisiniz",
      "termsOfService": "Hizmet Şartları",
      "privacyPolicy": "Gizlilik Politikası",
@@ -219,10 +219,10 @@ index fd515cc..3485b11 100644
      "password": {
        "title": "Şifre Belirle",
 diff --git a/apps/login/locales/uk.json b/apps/login/locales/uk.json
-index c7c6d5f..7d269f0 100644
+index 11522e2..dc61f58 100644
 --- a/apps/login/locales/uk.json
 +++ b/apps/login/locales/uk.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "Для реєстрації ви повинні погодитися з умовами та положеннями",
      "termsOfService": "Умови надання послуг",
      "privacyPolicy": "Політика конфіденційності",
@@ -231,10 +231,10 @@ index c7c6d5f..7d269f0 100644
      "password": {
        "title": "Встановити пароль",
 diff --git a/apps/login/locales/zh.json b/apps/login/locales/zh.json
-index 7648411..794066b 100644
+index 0a678cb..9663214 100644
 --- a/apps/login/locales/zh.json
 +++ b/apps/login/locales/zh.json
-@@ -342,6 +342,7 @@
+@@ -343,6 +343,7 @@
      "agreeTo": "注册即表示您同意条款和条件",
      "termsOfService": "服务条款",
      "privacyPolicy": "隐私政策",
