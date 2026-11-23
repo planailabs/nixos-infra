@@ -3,7 +3,7 @@
 #   bun cf.ts mesh <host...>   (index, keys, endpoints)
 #   bun cf.ts zone servers.txt > private/planai.internal.zone
 # Host n owns 10.99.n.0/24 and <ula>:<n hex>::/64 and sits on .1 / ::1 of them.
-{ inputs, config, lib, ... }:
+{ inputs, config, lib, pkgs, ... }:
 
 with lib;
 
@@ -82,6 +82,7 @@ in
     environment.etc."dnssec-trust-anchors.d/planai-internal.negative".text = "${zone}\n";
 
     networking.firewall.allowedUDPPorts = [ port ];
+    environment.systemPackages = [ pkgs.wireguard-tools ];
 
     # ponytail: global forwarding (docker already sets it for IPv4); networkd handles RAs itself, so
     # IPv6 forwarding doesn't stop uplink autoconfiguration.
