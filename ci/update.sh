@@ -3,7 +3,7 @@
 set -euxo pipefail
 
 if [ ! -v TARGET ]; then
-  TARGET="$1.plan.ai"
+  TARGET="$1.si.plan.ai"
 fi
 
 d() {

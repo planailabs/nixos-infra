@@ -2,4 +2,4 @@
 
 cd "$(dirname "$(readlink -f "$0")")"
 
-NIX_PATH=nixos-system="$PWD/flake.nix" nixos-rebuild --no-reexec --flake .#atlas --use-substitutes --target-host root@atlas.plan.ai --impure boot
+NIX_PATH=nixos-system="$PWD/flake.nix" nixos-rebuild --no-reexec --flake .#atlas --use-substitutes --target-host root@atlas.si.plan.ai --impure boot
