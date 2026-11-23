@@ -5,6 +5,7 @@
     ./nginx.nix
     ./uptime-kuma.nix
     ./cloudflared.nix
+    ./knot.nix
   ];
 
   # replace this address with the one assigned to your instance

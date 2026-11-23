@@ -7,6 +7,7 @@ with lib;
     ./vm-fix.nix
     ./restic-backups.nix
     ./ansible-host.nix
+    ./mesh.nix
   ];
 
   # hack: is broken
