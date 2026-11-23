@@ -76,8 +76,14 @@ with lib;
       PermitRootLogin = mkForce "without-password";
       # Use keys only. Remove if you want to SSH using password (not recommended)
       PasswordAuthentication = mkForce false;
+      # Short-lived certificates from Cloudflare Access for Infrastructure (gateway_ca, id 4fd61107-121d-4101-91ba-8b9dd950ad9a)
+      TrustedUserCAKeys = "/etc/ssh/cloudflare-ca.pub";
     };
   };
+
+  environment.etc."ssh/cloudflare-ca.pub".text = ''
+    ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBAiR/IuiJj2ZBhBraRKjVH5oc21AT1nu2aUUnaxMl2wcFCqOarSouKFp/rfWZdXUDnFwQR/RGPRn8AWi79q1KSs= open-ssh-ca@cloudflareaccess.org
+  '';
 
   # Disable sudo as we use root ssh authentication only
   security.sudo.enable = false;
