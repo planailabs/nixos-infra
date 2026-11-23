@@ -29,7 +29,9 @@ let
     else if to ? ipv4 && canV4 from then "${to.ipv4}:${toString port}"
     else null;
   # Peer directly if either side can dial the other; everything else goes through the hub.
-  direct = peer: name == hub || endpoint self peer != null || endpoint peer self != null;
+  # hubOnly hosts are configured outside this repo with only the hub as peer.
+  direct = peer: name == hub || (!(peer.hubOnly or false) && !(self.hubOnly or false)
+    && (endpoint self peer != null || endpoint peer self != null));
   peerConfig = allowedIPs: peer: {
     PublicKey = peer.publicKey;
     AllowedIPs = allowedIPs;
