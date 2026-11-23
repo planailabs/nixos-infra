@@ -4,6 +4,7 @@
     inputs.common.nixosModules.hcloud_base
     ./nginx.nix
     ./uptime-kuma.nix
+    ./cloudflared.nix
   ];
 
   # replace this address with the one assigned to your instance
