@@ -44,6 +44,8 @@
         # Every organization's services answer under <slug>.cloud.plan.ai,
         # served by Harbor's plan.ai zone.
         shared_domain = "cloud.plan.ai";
+        # Put Cloudflare in front of the CNAMEs Harbor makes for them.
+        proxied = true;
       };
 
       inference = {

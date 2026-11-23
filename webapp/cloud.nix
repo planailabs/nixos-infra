@@ -47,6 +47,8 @@
         # Every organization's services answer under <slug>.cms.webapp.agency,
         # served by webapp-harbor's webapp.agency zone.
         shared_domain = "cms.webapp.agency";
+        # Put Cloudflare in front of the CNAMEs Harbor makes for them.
+        proxied = true;
       };
 
       inference = {
