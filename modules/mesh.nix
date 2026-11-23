@@ -16,17 +16,25 @@ let
 
   v4 = h: "10.99.${toString h.index}.1";
   v6 = h: "${mesh.ula}:${toLower (toHexString h.index)}::1";
-  dnsHost = mesh.hosts.uptime;
+  # uptime is the hub: it peers with everyone and forwards between hosts that can't reach each other
+  # directly (e.g. two hosts behind NAT). It also runs Knot for planai.internal (uptime/knot.nix).
+  hub = "uptime";
+  hubHost = mesh.hosts.${hub};
 
   # Prefer IPv6 when both ends have it. A host with no known public address is assumed to have
   # (NATed) IPv4 egress and to dial out only.
-  selfV6 = self ? ipv6;
-  selfV4 = self ? ipv4 || !selfV6;
-  endpoint = peer:
-    if peer ? ipv6 && selfV6 then "[${peer.ipv6}]:${toString port}"
-    else if peer ? ipv4 && selfV4 then "${peer.ipv4}:${toString port}"
-    else if peer ? ipv6 && !(self ? ipv4) then "[${peer.ipv6}]:${toString port}"
+  canV4 = h: h ? ipv4 || !(h ? ipv6);
+  endpoint = from: to:
+    if to ? ipv6 && from ? ipv6 then "[${to.ipv6}]:${toString port}"
+    else if to ? ipv4 && canV4 from then "${to.ipv4}:${toString port}"
     else null;
+  # Peer directly if either side can dial the other; everything else goes through the hub.
+  direct = peer: name == hub || endpoint self peer != null || endpoint peer self != null;
+  peerConfig = allowedIPs: peer: {
+    PublicKey = peer.publicKey;
+    AllowedIPs = allowedIPs;
+    PersistentKeepalive = 25;
+  } // optionalAttrs (endpoint self peer != null) { Endpoint = endpoint self peer; };
 in
 {
   options.planai.mesh.address = mkOption {
@@ -45,19 +53,18 @@ in
     systemd.network.netdevs."50-wg-mesh" = {
       netdevConfig = { Kind = "wireguard"; Name = "wg-mesh"; };
       wireguardConfig = { PrivateKeyFile = "/etc/wireguard/mesh.key"; ListenPort = port; };
-      wireguardPeers = mapAttrsToList
-        (_: peer: {
-          PublicKey = peer.publicKey;
-          AllowedIPs = [ "10.99.${toString peer.index}.0/24" "${mesh.ula}:${toLower (toHexString peer.index)}::/64" ];
-          PersistentKeepalive = 25;
-        } // optionalAttrs (endpoint peer != null) { Endpoint = endpoint peer; })
-        (filterAttrs (n: _: n != name) mesh.hosts);
+      # The hub owns the whole range, so cryptokey routing (longest prefix) sends traffic for hosts
+      # without a direct peer there.
+      wireguardPeers = optional (name != hub) (peerConfig [ "10.99.0.0/16" "${mesh.ula}::/48" ] hubHost)
+        ++ mapAttrsToList
+          (_: peer: peerConfig [ "10.99.${toString peer.index}.0/24" "${mesh.ula}:${toLower (toHexString peer.index)}::/64" ] peer)
+          (filterAttrs (n: p: n != name && n != hub && direct p) mesh.hosts);
     };
 
     systemd.network.networks."50-wg-mesh" = {
       matchConfig.Name = "wg-mesh";
       address = [ "${v4 self}/16" "${v6 self}/48" ];
-      dns = [ (v4 dnsHost) (v6 dnsHost) ];
+      dns = [ (v4 hubHost) (v6 hubHost) ];
       domains = [ "~${zone}" ];
       networkConfig.DNSDefaultRoute = false;
       linkConfig.RequiredForOnline = "no";
@@ -75,5 +82,12 @@ in
     environment.etc."dnssec-trust-anchors.d/planai-internal.negative".text = "${zone}\n";
 
     networking.firewall.allowedUDPPorts = [ port ];
+
+    # ponytail: global forwarding (docker already sets it for IPv4); networkd handles RAs itself, so
+    # IPv6 forwarding doesn't stop uplink autoconfiguration.
+    boot.kernel.sysctl = mkIf (name == hub) {
+      "net.ipv4.conf.all.forwarding" = 1;
+      "net.ipv6.conf.all.forwarding" = 1;
+    };
   };
 }
