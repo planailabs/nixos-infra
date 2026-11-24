@@ -39,14 +39,17 @@ let
   } // optionalAttrs (endpoint self peer != null) { Endpoint = endpoint self peer; };
 in
 {
-  options.planai.mesh.address = mkOption {
-    readOnly = true;
-    description = "This host's mesh addresses.";
-    type = types.attrsOf types.str;
+  options.planai.mesh = {
+    address = mkOption {
+      readOnly = true;
+      description = "This host's mesh addresses.";
+      type = types.attrsOf types.str;
+    };
+    ula = mkOption { readOnly = true; type = types.str; description = "The mesh's /48 prefix (first 48 bits)."; };
   };
 
   config = {
-    planai.mesh.address = { ipv4 = v4 self; ipv6 = v6 self; };
+    planai.mesh = { address = { ipv4 = v4 self; ipv6 = v6 self; }; ula = mesh.ula; };
 
     # Also on hosts that keep scripted networking (odysseus, pi): networkd then only manages wg-mesh.
     systemd.network.enable = true;

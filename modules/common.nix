@@ -176,9 +176,16 @@ with lib;
     openFirewall = false;
   };
 
-  # Allow logos (over yggdrasil) to scrape metrics on ports 9000-9999
-  networking.firewall.extraInputRules = ''
+  # sshd only from the mesh, mkg's networks and uptime (cloudflared there serves the .s.plan.ai SSH apps
+  # via the hosts' public addresses). Only sshd's own ports: chronos's GitLab SSH on 22 stays public.
+  services.openssh.openFirewall = false;
+  networking.firewall.extraInputRules = let
+    ports = concatMapStringsSep ", " toString config.services.openssh.ports;
+  in ''
+    # Allow logos (over yggdrasil) to scrape metrics on ports 9000-9999
     ip6 saddr ${(import ./yggdrasil-ips.nix).logos} tcp dport 9000-9999 accept
+    ip saddr { 10.99.0.0/16 comment "vpnv4", 168.119.72.237 comment "mkgv4", 193.33.150.113 comment "mkgff", 178.105.253.137 comment "uptimev4" } tcp dport { ${ports} } accept
+    ip6 saddr { ${config.planai.mesh.ula}::/48 comment "vpnv6", 2a01:4f8:242:1ae1::/64 comment "mkgv6", 2a01:4f8:242:ea00::/56 comment "mkgv62", 2a01:4f8:c015:9181::/64 comment "uptimev6" } tcp dport { ${ports} } accept
   '';
 
   # Every Incus host (hyperion, atlas, odysseus, deploy, pi): `incus publish` and
