@@ -85,6 +85,8 @@ with lib;
       # Short-lived certificates from Cloudflare Access (see cloudflare-ca.pub below)
       TrustedUserCAKeys = "/etc/ssh/cloudflare-ca.pub";
       AuthorizedPrincipalsFile = "/etc/ssh/authorized_principals/%u";
+      # Logs the key or certificate (ID, serial, CA) each login used, and why a certificate was refused.
+      LogLevel = "VERBOSE";
     };
   };
 
