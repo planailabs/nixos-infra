@@ -77,6 +77,11 @@ with lib;
       PermitRootLogin = mkForce "without-password";
       # Use keys only. Remove if you want to SSH using password (not recommended)
       PasswordAuthentication = mkForce false;
+      Macs = [
+        "hmac-sha2-512-etm@openssh.com" "hmac-sha2-256-etm@openssh.com" "umac-128-etm@openssh.com"
+        # cloudflared (browser SSH via the .s.plan.ai apps) offers only these; unused with AEAD ciphers anyway
+        "hmac-sha2-512" "hmac-sha2-256"
+      ];
       # Short-lived certificates from Cloudflare Access for Infrastructure (gateway_ca, id 4fd61107-121d-4101-91ba-8b9dd950ad9a)
       TrustedUserCAKeys = "/etc/ssh/cloudflare-ca.pub";
     };
