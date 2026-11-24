@@ -46,10 +46,11 @@ in
       type = types.attrsOf types.str;
     };
     ula = mkOption { readOnly = true; type = types.str; description = "The mesh's /48 prefix (first 48 bits)."; };
+    server = mkOption { readOnly = true; type = types.str; description = "This host's server name in Cloudflare (<server>.si.plan.ai, <server>.s.plan.ai)."; };
   };
 
   config = {
-    planai.mesh = { address = { ipv4 = v4 self; ipv6 = v6 self; }; ula = mesh.ula; };
+    planai.mesh = { address = { ipv4 = v4 self; ipv6 = v6 self; }; ula = mesh.ula; server = self.dns or name; };
 
     # Also on hosts that keep scripted networking (odysseus, pi): networkd then only manages wg-mesh.
     systemd.network.enable = true;
