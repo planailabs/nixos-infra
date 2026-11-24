@@ -93,6 +93,9 @@ with lib;
           | ${pkgs.gnused}/bin/sed -n '/^ *Principals:/,/^ *Critical Options:/p' | ${pkgs.gnused}/bin/sed '1d;$d;s/^ *//'
       ''} %u %t %K";
       AuthorizedPrincipalsCommandUser = "nobody";
+      # Browser SSH for everyone arrives from cloudflared on uptime: never penalise (block) that source for one
+      # user's failed logins.
+      PerSourcePenaltyExemptList = "10.99.26.1,${config.planai.mesh.ula}:1a::1,178.105.253.137,2a01:4f8:c015:9181::/64";
       # Logs the key or certificate (ID, serial, CA) each login used, and why a certificate was refused.
       LogLevel = "VERBOSE";
     };
