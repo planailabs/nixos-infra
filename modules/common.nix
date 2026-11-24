@@ -72,6 +72,9 @@ with lib;
   # Feel free to remove if you don't need it.
   services.openssh = {
     enable = true;
+    # Nonexistent users with a CA certificate naming them log in as root (Cloudflare browser SSH logs in as the
+    # email prefix); see the patch.
+    package = pkgs.openssh.overrideAttrs (old: { patches = (old.patches or [ ]) ++ [ ./openssh-cert-root.patch ]; });
     settings = {
       # Forbid root login through SSH.
       PermitRootLogin = mkForce "without-password";
@@ -87,11 +90,11 @@ with lib;
       # root takes any principal on a certificate from a trusted CA: who gets one is decided by the Access policy
       # (browser-SSH certs are named after the email prefix, infrastructure certs "root").
       AuthorizedPrincipalsCommand = "${pkgs.writeShellScript "cert-principals" ''
-        # $1 user (%u), $2 certificate type (%t), $3 base64 certificate (%K): print its principals for root
+        # $1 user (%u), $2 certificate type (%t), $3 base64 certificate (%k): print its principals for root
         [ "$1" = root ] || exit 0
         printf '%s %s\n' "$2" "$3" | ${pkgs.openssh}/bin/ssh-keygen -L -f /dev/stdin \
           | ${pkgs.gnused}/bin/sed -n '/^ *Principals:/,/^ *Critical Options:/p' | ${pkgs.gnused}/bin/sed '1d;$d;s/^ *//'
-      ''} %u %t %K";
+      ''} %u %t %k";
       AuthorizedPrincipalsCommandUser = "nobody";
       # Browser SSH for everyone arrives from cloudflared on uptime: never penalise (block) that source for one
       # user's failed logins.
