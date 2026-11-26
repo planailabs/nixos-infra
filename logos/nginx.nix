@@ -26,6 +26,26 @@ let
       deny all;
     '';
   };
+
+  # The same allowlist for methods nobody can match in a location: a location
+  # is chosen by path only, so every mutating route that is not one of the
+  # exact matches above fell into `location /` and was not downgraded by the
+  # network at all (that is how DELETE /pins/<id>, which abandons a pin and so
+  # drops it from the substituter, and the /admin user/token CRUD were open to
+  # any token from anywhere). Denying every non-GET/HEAD request covers them
+  # and any mutating route a future xzar rev adds.
+  #
+  # Reads stay public: the fleet substitutes /nix-cache-info, /*.narinfo and
+  # /nar/*, and mac-mgmt on metis lists pins with GET /pins from its own
+  # (non-CI) address — so /pins keeps answering reads, only its DELETE is
+  # CI-only. /admin is denied wholesale: nothing outside the prefix reads it,
+  # only the operator UI does, so reach that from the prefix or a VPN.
+  ciWriteMethods = ''
+    limit_except GET HEAD {
+      allow 2a01:4f8:c012:2caf::/64;
+      deny all;
+    }
+  '';
 in
 {
   imports = [ ../modules/nginx-security-headers.nix ];
@@ -45,6 +65,7 @@ in
     "xzar.plan.ai" = h {
       locations."/" = {
         proxyPass = "http://localhost:17788/";
+        extraConfig = ciWriteMethods;
       };
       locations."= /uploadNar" = ciWriteOnly;
       locations."= /lock/request" = ciWriteOnly;
@@ -52,6 +73,8 @@ in
       locations."= /lock/clear" = ciWriteOnly;
       locations."= /finalizePin" = ciWriteOnly;
       locations."= /check" = ciWriteOnly;
+      # Reads as well as writes: nothing outside the prefix lists users/tokens.
+      locations."/admin/" = ciWriteOnly;
       extraConfig = ''
         client_max_body_size 10g;
         client_body_timeout 3600;

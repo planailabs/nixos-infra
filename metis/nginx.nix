@@ -8,8 +8,9 @@ let
     useACMEHost = "extra-skills.plan.ai";
   };
 
-  # The write plane signs whatever a write token uploads; keep it off the
-  # internet, CI runners only (rationale and evidence: logos/nginx.nix).
+  # The write plane is the whole mutating surface, not just uploads: can_write
+  # is estate-wide, so the same token also abandons pins and an admin token
+  # mints tokens. See logos/nginx.nix for the rationale and the evidence.
   ciWriteOnly = {
     proxyPass = "http://localhost:17788";
     extraConfig = ''
@@ -17,6 +18,16 @@ let
       deny all;
     '';
   };
+
+  # Every method but GET/HEAD is write-plane (a location matches paths only,
+  # so routes like DELETE /pins/<id> cannot be listed individually); /admin is
+  # denied wholesale. Reads stay public — see logos/nginx.nix.
+  ciWriteMethods = ''
+    limit_except GET HEAD {
+      allow 2a01:4f8:c012:2caf::/64;
+      deny all;
+    }
+  '';
 in
 {
   imports = [ ../modules/nginx-security-headers.nix ];
@@ -43,6 +54,7 @@ in
     "xzar.extra-skills.plan.ai" = h {
       locations."/" = {
         proxyPass = "http://localhost:17788/";
+        extraConfig = ciWriteMethods;
       };
       locations."= /uploadNar" = ciWriteOnly;
       locations."= /lock/request" = ciWriteOnly;
@@ -50,6 +62,8 @@ in
       locations."= /lock/clear" = ciWriteOnly;
       locations."= /finalizePin" = ciWriteOnly;
       locations."= /check" = ciWriteOnly;
+      # Reads as well as writes: nothing outside the prefix lists users/tokens.
+      locations."/admin/" = ciWriteOnly;
       extraConfig = ''
         client_max_body_size 10g;
         proxy_read_timeout 3600;
