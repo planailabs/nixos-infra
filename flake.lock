@@ -807,11 +807,11 @@
     "gitlab-nix-ci_5": {
       "inputs": {
         "gitlab-incus-image": [
-          "plan-ai-cloud",
+          "memvault2",
           "gitlab-incus-image"
         ],
         "nixpkgs": [
-          "plan-ai-cloud",
+          "memvault2",
           "nixpkgs"
         ]
       },
@@ -833,6 +833,31 @@
       "inputs": {
         "gitlab-incus-image": [
           "plan-ai-cloud",
+          "gitlab-incus-image"
+        ],
+        "nixpkgs": [
+          "plan-ai-cloud",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794181602,
+        "narHash": "sha256-9aah1aXEcEzRn291iV7EiKtnddmKliySeNcr6UUeWi8=",
+        "ref": "refs/heads/master",
+        "rev": "f3527f98f1864696e1e196f43f7857f129d72d67",
+        "revCount": 58,
+        "type": "git",
+        "url": "https://git.mkg20001.io/mkg20001/gitlab-nix-ci.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.mkg20001.io/mkg20001/gitlab-nix-ci.git"
+      }
+    },
+    "gitlab-nix-ci_7": {
+      "inputs": {
+        "gitlab-incus-image": [
+          "plan-ai-cloud",
           "mac-mgmt",
           "gitlab-incus-image"
         ],
@@ -856,7 +881,7 @@
         "url": "https://git.mkg20001.io/mkg20001/gitlab-nix-ci.git"
       }
     },
-    "gitlab-nix-ci_7": {
+    "gitlab-nix-ci_8": {
       "inputs": {
         "gitlab-incus-image": [
           "plan-ai-cloud",
@@ -883,7 +908,7 @@
         "url": "https://git.mkg20001.io/mkg20001/gitlab-nix-ci.git"
       }
     },
-    "gitlab-nix-ci_8": {
+    "gitlab-nix-ci_9": {
       "inputs": {
         "gitlab-incus-image": [
           "wg-vpng",
@@ -1090,8 +1115,8 @@
       "inputs": {
         "flake-utils": "flake-utils_14",
         "gitlab-incus-image": "gitlab-incus-image_9",
-        "gitlab-nix-ci": "gitlab-nix-ci_6",
-        "nixos2docker": "nixos2docker_3",
+        "gitlab-nix-ci": "gitlab-nix-ci_7",
+        "nixos2docker": "nixos2docker_4",
         "nixpkgs": [
           "plan-ai-cloud",
           "nixpkgs"
@@ -1150,12 +1175,49 @@
         "url": "https://git.plan.ai/plan-ai/memvault"
       }
     },
+    "memvault2": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "gitlab-incus-image": [
+          "gitlab-incus-image"
+        ],
+        "gitlab-nix-ci": "gitlab-nix-ci_5",
+        "nixos2docker": "nixos2docker_3",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ],
+        "xzar": [
+          "xzar"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795848833,
+        "narHash": "sha256-MgPPgG1wIUn6tEa2ZlhFZ42PVa63p/cvlZIHyqF8THg=",
+        "ref": "protocol-v2",
+        "rev": "d64cae41d3811c1ae87ed8769cf8d7c0db02925f",
+        "revCount": 1011,
+        "submodules": true,
+        "type": "git",
+        "url": "https://git.plan.ai/plan-ai/memvault"
+      },
+      "original": {
+        "ref": "protocol-v2",
+        "submodules": true,
+        "type": "git",
+        "url": "https://git.plan.ai/plan-ai/memvault"
+      }
+    },
     "memvault_2": {
       "inputs": {
         "flake-utils": "flake-utils_16",
         "gitlab-incus-image": "gitlab-incus-image_10",
-        "gitlab-nix-ci": "gitlab-nix-ci_7",
-        "nixos2docker": "nixos2docker_4",
+        "gitlab-nix-ci": "gitlab-nix-ci_8",
+        "nixos2docker": "nixos2docker_5",
         "nixpkgs": [
           "plan-ai-cloud",
           "nixpkgs"
@@ -1377,6 +1439,27 @@
     "nixos2docker_3": {
       "inputs": {
         "nixpkgs": [
+          "memvault2",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793318060,
+        "narHash": "sha256-tMZa/E225h2zJduipssSmOapWk1t01JllE91Fxndk7Y=",
+        "ref": "refs/heads/trunk",
+        "rev": "0f966fb84bef5a04938fe9e16e5737c788bd37a8",
+        "revCount": 19,
+        "type": "git",
+        "url": "https://git.plan.ai/plan-ai/nixos2docker"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.plan.ai/plan-ai/nixos2docker"
+      }
+    },
+    "nixos2docker_4": {
+      "inputs": {
+        "nixpkgs": [
           "plan-ai-cloud",
           "mac-mgmt",
           "nixpkgs"
@@ -1396,7 +1479,7 @@
         "url": "https://git.plan.ai/plan-ai/nixos2docker"
       }
     },
-    "nixos2docker_4": {
+    "nixos2docker_5": {
       "inputs": {
         "nixpkgs": [
           "plan-ai-cloud",
@@ -1550,7 +1633,7 @@
         "cms-agent": "cms-agent",
         "flake-utils": "flake-utils_12",
         "gitlab-incus-image": "gitlab-incus-image_7",
-        "gitlab-nix-ci": "gitlab-nix-ci_5",
+        "gitlab-nix-ci": "gitlab-nix-ci_6",
         "hippocampus": "hippocampus_2",
         "mac-mgmt": "mac-mgmt_2",
         "memvault": "memvault_2",
@@ -1802,6 +1885,7 @@
         "hugger": "hugger",
         "mac-mgmt": "mac-mgmt",
         "memvault": "memvault",
+        "memvault2": "memvault2",
         "mkg-mod": "mkg-mod",
         "nixpkgs": "nixpkgs_3",
         "plan-ai-chat": "plan-ai-chat",
@@ -2600,7 +2684,7 @@
         "gitlab-incus-image": [
           "gitlab-incus-image"
         ],
-        "gitlab-nix-ci": "gitlab-nix-ci_8",
+        "gitlab-nix-ci": "gitlab-nix-ci_9",
         "nixpkgs": [
           "nixpkgs"
         ],

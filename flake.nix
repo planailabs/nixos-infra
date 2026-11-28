@@ -51,6 +51,13 @@
     memvault.inputs.flake-utils.follows = "flake-utils";
     memvault.inputs.xzar.follows = "xzar";
     memvault.inputs.gitlab-incus-image.follows = "gitlab-incus-image";
+    # memvault protocol v2 (branch protocol-v2), for memvault2.
+    memvault2.url = "git+https://git.plan.ai/plan-ai/memvault?ref=protocol-v2&submodules=1";
+    memvault2.inputs.nixpkgs.follows = "nixpkgs";
+    memvault2.inputs.rust-overlay.follows = "rust-overlay";
+    memvault2.inputs.flake-utils.follows = "flake-utils";
+    memvault2.inputs.xzar.follows = "xzar";
+    memvault2.inputs.gitlab-incus-image.follows = "gitlab-incus-image";
     # Deliberately NOT following our nixpkgs. hippocampus builds its generating
     # backend against torch, and only the nixpkgs it pins has that closure on
     # cache.nixos.org -- following ours would mean compiling torch (and magma,
@@ -250,6 +257,23 @@
             memvault.overlays.default
             inputs.wg-vpng.overlays.default
             inputs.plan-ai-cloud.overlays.default
+            (import ./pkgs/overlay.nix)
+          ]; }
+        ];
+      };
+
+      memvault2 = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs outputs;};
+        modules = [
+          mkg-mod.nixosModules.yggdrasil
+          acme-distributor.nixosModules.acme-shim
+          inputs.memvault2.nixosModules.default
+          inputs.memvault2.nixosModules.memvault-mcp-proxy
+          ./memvault2
+          { nixpkgs.overlays = [
+            rust-overlay.overlays.default
+            acme-distributor.overlays.default
+            inputs.memvault2.overlays.default
             (import ./pkgs/overlay.nix)
           ]; }
         ];

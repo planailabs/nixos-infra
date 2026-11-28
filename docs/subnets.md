@@ -17,6 +17,6 @@ address as source; see `webapp/default.nix`. All eight addresses are usable.
 | 65.21.82.170 | webapp-harbor    | `webapp-harbor/default.nix`                         |
 | 65.21.82.171 | webapp-converter | astro-converter: `nix/hosts/webapp-converter.nix`   |
 | 65.21.82.172 | codex            | `codex/default.nix` (committed, not yet deployed)   |
-| 65.21.82.173 | free             |                                                     |
+| 65.21.82.173 | memvault2        | `memvault2/default.nix`                             |
 | 65.21.82.174 | free             |                                                     |
 | 65.21.82.175 | free             |                                                     |
