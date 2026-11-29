@@ -1196,11 +1196,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795928302,
-        "narHash": "sha256-FZ1Ltip4NtRgn24vFm0QCR+UKORia3wINA2QI8UyE7Y=",
+        "lastModified": 1795982913,
+        "narHash": "sha256-kNNiQkGeS3y4xkhsbbpykrLm5yKQAMWBDmWld4a3oS8=",
         "ref": "protocol-v2",
-        "rev": "e4f950f34eacc0371d356d05898769ae837421e3",
-        "revCount": 1056,
+        "rev": "434cd2f286a25fe731106dfeb157d8cb5773343e",
+        "revCount": 1057,
         "submodules": true,
         "type": "git",
         "url": "https://git.plan.ai/plan-ai/memvault"
