@@ -947,11 +947,11 @@
         "xzar": "xzar"
       },
       "locked": {
-        "lastModified": 1795734575,
-        "narHash": "sha256-KogdmQUs4XDe8y05c0rnhJQ4QKmvUzXYWtLwPUyN6Dw=",
+        "lastModified": 1795764827,
+        "narHash": "sha256-zmHhdxgqMXBvcZJJbLAf55/AY8awP0sexXMpBDLXr64=",
         "ref": "refs/heads/trunk",
-        "rev": "f347fd04c18a9ef4e13a09bca32880e1497ec460",
-        "revCount": 361,
+        "rev": "581389c276ac403034f10be7a5e1fb7811957a53",
+        "revCount": 362,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/harbor"
@@ -1040,11 +1040,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795713076,
-        "narHash": "sha256-GUY/RHSSnAJKKI3xk7xrSXrsXFgIOgFrRJOD4uub5J8=",
+        "lastModified": 1795827905,
+        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "361da94fb55c67094ec47322d2757d6616a0de92",
+        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
         "type": "github"
       },
       "original": {
@@ -1196,11 +1196,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795866326,
-        "narHash": "sha256-TQpj8domOohVEzeZ7ckqLEH6LPmtvvfvtoa/i1/vaEI=",
+        "lastModified": 1795912936,
+        "narHash": "sha256-DZiPUHEglWtJd7TVpzl4QN75vVvcrBJEdKqY6S8xyg8=",
         "ref": "protocol-v2",
-        "rev": "cbfc9fcecbd7c8d2b5e8a823e330a7c46b86f21d",
-        "revCount": 1014,
+        "rev": "473d11a61adb695c261d060a2efc3d50a7245aae",
+        "revCount": 1048,
         "submodules": true,
         "type": "git",
         "url": "https://git.plan.ai/plan-ai/memvault"
@@ -2016,11 +2016,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795689650,
-        "narHash": "sha256-gvke5rg5P9S2TAXdOASCqEPc/OdvPKaHIGoMlbYLJ/E=",
+        "lastModified": 1795860178,
+        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "8771c4aba509d6efb8bf376fd8cb657cce52b013",
+        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
         "type": "github"
       },
       "original": {
