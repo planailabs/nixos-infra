@@ -966,11 +966,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795690694,
-        "narHash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc=",
+        "lastModified": 1795958226,
+        "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "ec39df522f291a1da3bee80d3ff67d99c57a17b0",
+        "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
         "type": "github"
       },
       "original": {
@@ -1097,11 +1097,11 @@
         "xzar": "xzar_4"
       },
       "locked": {
-        "lastModified": 1795671348,
-        "narHash": "sha256-/TbwZ3sIRVbYnDvv1gO7K5QIzoFIu016s/ofS8Y5lf8=",
+        "lastModified": 1795993244,
+        "narHash": "sha256-6yfLd/rIoLKUks+pBWiD6FxWHxdhz86ZRZmpOSToBVw=",
         "ref": "refs/heads/trunk",
-        "rev": "07f874013d839dc61ee872309d2bef586a3f9604",
-        "revCount": 2683,
+        "rev": "2bf2525b9b9462d48454b8223bf8a106634fd9e2",
+        "revCount": 2684,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/mac-mgmt"
@@ -2016,11 +2016,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795860178,
-        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
+        "lastModified": 1795946696,
+        "narHash": "sha256-B/eSq/sL/JDRiuIJ9gm/SbcbWR+e637Rq1VoD1mBy84=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
+        "rev": "2218bb2a9ebb59adb5280d7be8e67ac792d26a01",
         "type": "github"
       },
       "original": {
