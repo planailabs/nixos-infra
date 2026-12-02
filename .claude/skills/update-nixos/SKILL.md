@@ -104,12 +104,17 @@ Every configuration in the flake should either have a deploy script here or be a
 | `sh peira.sh` | peira.plan.ai | |
 | `sh metis.sh` | metis.plan.ai | |
 | `sh obsidian.sh` | obsidian.plan.ai | |
-| `sh agency.sh` | agency.plan.ai | |
+| `sh webapp.sh` | webapp.plan.ai | webapp.agency (was `agency.sh`) |
+| `sh webapp-harbor.sh` | webapp-harbor.plan.ai | |
+| `sh harbor.sh` | harbor.plan.ai | |
+| `sh memvault2.sh` | memvault2.plan.ai | |
+| `sh redream.sh` | redream.plan.ai | |
+| `sh sccache.sh` | sccache.plan.ai | |
 | `sh relay.sh` | relay.plan.ai | |
 | `sh peira-relay.sh` | relay.peira.plan.ai | |
-| `sh charon.sh` | 49.12.9.126 | plain IP, not a hostname |
+| `sh charon.sh` | charon.plan.ai | |
 | `sh uptime.sh` | uptime.plan.ai | |
-| `sh scanner.sh` | 150.40.117.230 | plain IP; hosts the rustnmap API |
+| `sh scanner.sh` | scanner.plan.ai | hosts the rustnmap API |
 | `sh mmrcd.sh` | mmrcd.plan.ai | |
 | `sh cloud-images.sh` | cloud-images.plan.ai | |
 | `sh hippocampus.sh` | hippocampus.plan.ai | |
@@ -124,12 +129,13 @@ Every configuration in the flake should either have a deploy script here or be a
 
 1. `chronos.sh`, `logos.sh`, `atlas.sh`
 2. `aarch64.sh`, `omen.sh`, `peira.sh`
-3. `metis.sh`, `obsidian.sh`, `agency.sh`
-4. `relay.sh`, `peira-relay.sh`
-5. `charon.sh`, `uptime.sh`, `scanner.sh`
+3. `metis.sh`, `obsidian.sh`, `harbor.sh`
+4. `relay.sh`, `peira-relay.sh`, `webapp.sh`
+5. `webapp-harbor.sh`, `uptime.sh`, `scanner.sh`
 6. `mmrcd.sh`, `cloud-images.sh`, `hippocampus.sh`
 7. `hugger.sh`, `hugger-amo.sh`, `hugger-hetzner.sh`
 8. `hyperion.sh`, `codex.sh`, `pi.sh`
+9. `memvault2.sh`, `redream.sh`, `sccache.sh`
 
 Always include `relay.sh` and `peira-relay.sh` in the update workflow. Run them after the other batches unless the user explicitly asks to deploy a relay earlier or only deploy a relay. Treat relay deployment failures like any other deploy failure: inspect the first real Nix/build/SSH error, apply the minimal fix, and re-run only the failed relay script after successful servers have already completed.
 
