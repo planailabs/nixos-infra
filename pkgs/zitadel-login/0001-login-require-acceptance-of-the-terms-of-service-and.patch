@@ -383,7 +383,7 @@ new file mode 100644
 index 0000000..a405b39
 --- /dev/null
 +++ b/apps/login/src/components/legal-acceptance-form.tsx
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,67 @@
 +"use client";
 +
 +import { handleServerActionResponse } from "@/lib/client-utils";
@@ -392,7 +392,6 @@ index 0000000..a405b39
 +import { useRouter } from "next/navigation";
 +import { useState } from "react";
 +import { Alert } from "./alert";
-+import { AutoSubmitForm } from "./auto-submit-form";
 +import { Button, ButtonVariants } from "./button";
 +import { PrivacyPolicyCheckboxes } from "./privacy-policy-checkboxes";
 +import { Spinner } from "./spinner";
@@ -412,14 +411,13 @@ index 0000000..a405b39
 +  const [accepted, setAccepted] = useState(false);
 +  const [loading, setLoading] = useState(false);
 +  const [error, setError] = useState("");
-+  const [samlData, setSamlData] = useState<{ url: string; fields: Record<string, string> } | null>(null);
 +  const router = useRouter();
 +
 +  async function submit() {
 +    setError("");
 +    setLoading(true);
 +    try {
-+      handleServerActionResponse(await acceptLegal({ sessionId, requestId, organization }), router, setSamlData, setError);
++      handleServerActionResponse(await acceptLegal({ sessionId, requestId, organization }), router, setError);
 +    } catch {
 +      setError("Could not complete the request");
 +    } finally {
@@ -429,7 +427,6 @@ index 0000000..a405b39
 +
 +  return (
 +    <div className="w-full">
-+      {samlData && <AutoSubmitForm url={samlData.url} fields={samlData.fields} />}
 +      <PrivacyPolicyCheckboxes legal={legal} onChange={setAccepted} i18nKey="agreeTo" namespace="legal" />
 +
 +      {error && (
