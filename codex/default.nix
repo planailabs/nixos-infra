@@ -288,6 +288,17 @@ let
                     },
                 }
             ]
+            # OpenAI API (platform key) -- passthrough for every model:
+            # `api-<model>` -> `openai/<model>`, e.g. api-gpt-5.6-sol.
+            + [
+                {
+                    "model_name": "api-*",
+                    "litellm_params": {
+                        "model": "openai/*",
+                        "api_key": "os.environ/OPENAI_API_KEY",
+                    },
+                }
+            ]
             # DeepSeek -- native litellm provider, so the api_base and the
             # request shape come from litellm. Only the one model we use is
             # exposed (no wildcard), keyed from the same env file.
