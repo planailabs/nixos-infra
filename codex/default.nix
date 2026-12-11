@@ -271,23 +271,6 @@ let
                 }
                 for alias in ["gpt-image-2", "gpt-image-1.5", "gpt-image-1", "dall-e-3"]
             ]
-            # Sakana AI -- OpenAI-compatible passthrough. `sakana/*` -> `openai/*`
-            # forwards the model name after `sakana/` straight to the endpoint.
-            + [
-                {
-                    "model_name": "sakana/*",
-                    "litellm_params": {
-                        "model": "openai/*",
-                        "api_base": "https://api.sakana.ai/v1",
-                        "api_key": "os.environ/SAKANA_API_KEY",
-                    },
-                    "model_info": {
-                        "input_cost_per_token": 5e-06,
-                        "output_cost_per_token": 3e-05,
-                        "cache_read_input_token_cost": 5e-07,
-                    },
-                }
-            ]
             # OpenAI API (platform key) -- passthrough for every model:
             # `api-<model>` -> `openai/<model>`, e.g. api-gpt-5.6-sol.
             + [
