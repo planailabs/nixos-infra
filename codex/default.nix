@@ -57,6 +57,24 @@ let
         _img_main.get_optional_params_image_gen = _codex_img_params
     except Exception:
         pass
+
+    # /spend/logs summaries: upstream _sum_spend_by is O(keys x rows) and runs on
+    # the event loop, so a day with ~100k distinct api_keys (failed-auth rows from
+    # a key-guessing scan) stalls the whole proxy for minutes whenever the webapp
+    # asks for the monthly summary. Same result, one pass.
+    try:
+        import litellm.proxy.spend_tracking.spend_management_endpoints as _spend
+
+        def _sum_spend_by(rows, column):
+            groups = {}
+            for row in rows:
+                groups.setdefault(row[column], []).append(float(row["spend"]))
+            return {k: sum(v) for k, v in groups.items()}
+
+        _spend._sum_spend_by = _sum_spend_by
+    except Exception as e:
+        import logging
+        logging.getLogger("codex_handler").error("spend summary patch not applied: %r", e)
   '';
 
   # Static files mounted into the container (handler shim + pure-Python provider
