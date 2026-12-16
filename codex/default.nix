@@ -317,7 +317,7 @@ let
                 {
                     "model_name": "deepseek-flash-fast",
                     "litellm_params": {
-                        "model": "openai/deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
+                        "model": "openai/deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast",
                         "api_base": "https://inference.baseten.co/v1",
                         "api_key": "os.environ/BASETEN_API_KEY",
                     },
