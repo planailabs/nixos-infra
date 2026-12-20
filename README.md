@@ -10,7 +10,7 @@ NixOS infrastructure configuration for plan.ai servers, managed via Nix flakes.
 |--------|----------|------|
 | **atlas** | x86_64 bare metal (Hetzner) | Incus host for most containers, wg-vpng node, Incus export to Storage Box |
 | **hyperion** | x86_64 bare metal (Hetzner) | Incus host, gitlab-nix-ci runners |
-| **odysseus** | x86_64 workstation (`omen.plan.ai`) | Incus host, NVIDIA, CUPS print server, mac-mgmt daemon |
+| **odysseus** | x86_64 workstation (`omen.si.plan.ai`) | Incus host, NVIDIA, CUPS print server, mac-mgmt daemon |
 | **plan-ai-pi** | Raspberry Pi | Incus, kiosk browser, DHCPv6/radvd |
 
 ### Containers (LXC)
@@ -37,7 +37,7 @@ NixOS infrastructure configuration for plan.ai servers, managed via Nix flakes.
 |--------|----------|------|
 | **charon** | Hetzner Cloud VM | Transmission behind Mullvad WireGuard, Storage Box at /storage |
 | **uptime** | Hetzner Cloud VM | Uptime Kuma (uptime.plan.ai) |
-| **aarch64-builder** | Hetzner Cloud ARM | aarch64 Nix build host (aarch64.plan.ai) |
+| **aarch64-builder** | Hetzner Cloud ARM | aarch64 Nix build host (aarch64.si.plan.ai) |
 | **scanner** | VM | rustnmap API (scanner.plan.ai) |
 
 All servers use networkd, nftables and Yggdrasil mesh networking.
@@ -59,7 +59,7 @@ Each server has a deployment script in the repository root. Run it from this dir
 # Deploy peira relay
 ./peira-relay.sh
 
-# Deploy plan-ai-pi (built on aarch64.plan.ai)
+# Deploy plan-ai-pi (built on aarch64.si.plan.ai)
 ./pi.sh
 ```
 

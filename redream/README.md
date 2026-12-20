@@ -22,6 +22,6 @@ is in `private/redream.nix`; the public key is noted there too.
 
 ## Deploy
 
-First install: `./incus-image.sh redream root@atlas.plan.ai`, then
+First install: `./incus-image.sh redream root@atlas.si.plan.ai`, then
 `incus config device override redream eth0 ipv6.address=2a01:4f9:1a:90eb::a:d4ea`
 and `incus start redream`. Afterwards: `./redream.sh`.

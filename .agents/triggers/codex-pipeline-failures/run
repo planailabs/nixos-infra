@@ -12,7 +12,7 @@ since="${REAGENT_LAST_RUN:-}"
 [ -n "$since" ] || since="1 hour ago"
 mkdir -p "$STATE" 2>/dev/null || true
 state_file="$STATE/seen-until"
-log=$(ssh -o BatchMode=yes -o ConnectTimeout=15 root@codex.plan.ai \
+log=$(ssh -o BatchMode=yes -o ConnectTimeout=15 root@codex.si.plan.ai \
   "journalctl -u podman-litellm --since \"$since\" --no-pager -o cat" 2>/dev/null) || exit 0
 # One event per *distinct* failure shape in the window (numbers stripped, so a
 # change of request id or size is not a new shape). Reporting only the last line

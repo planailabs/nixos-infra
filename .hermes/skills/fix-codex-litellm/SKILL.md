@@ -60,8 +60,8 @@ Ask the user for the failing log line if not already provided, and pull the
 container logs from the host:
 
 ```bash
-ssh root@codex.plan.ai 'journalctl -u podman-litellm --no-pager -n 200'
-ssh root@codex.plan.ai 'journalctl -u litellm-codex-config --no-pager -n 80'
+ssh root@codex.si.plan.ai 'journalctl -u podman-litellm --no-pager -n 200'
+ssh root@codex.si.plan.ai 'journalctl -u litellm-codex-config --no-pager -n 80'
 ```
 
 ## Step 2: Classify the failure
@@ -77,7 +77,7 @@ ssh root@codex.plan.ai 'journalctl -u litellm-codex-config --no-pager -n 80'
 - **Model not supported.** `model is not supported when using Codex with a
   ChatGPT account`, or a slug that 400s. Codex slugs change over time and are
   **discovered live** — nothing is hardcoded. Regenerate the config:
-  `ssh root@codex.plan.ai systemctl restart podman-litellm` (re-runs
+  `ssh root@codex.si.plan.ai systemctl restart podman-litellm` (re-runs
   `litellm-codex-config`). Check its journal for the discovered model_list.
 - **Dispatch / "api_key must be set".** Error names the custom provider
   (`CodexException`) but the traceback is in `llms/openai/openai.py` — a codex
@@ -159,7 +159,7 @@ change is present.
 
 ```bash
 git add pkgs/litellm-codex-oauth-provider.nix   # flakes only see tracked files
-sh codex.sh   # nixos-rebuild switch --target-host root@codex.plan.ai (impure)
+sh codex.sh   # nixos-rebuild switch --target-host root@codex.s.planai.internal (impure)
 ```
 
 `codex.sh` regenerates the config dir (`litellm-codex-config`) and restarts the
@@ -168,7 +168,7 @@ container on switch.
 ## Step 7: Verify
 
 ```bash
-ssh root@codex.plan.ai 'journalctl -u podman-litellm --no-pager -n 80'
+ssh root@codex.si.plan.ai 'journalctl -u podman-litellm --no-pager -n 80'
 ```
 
 Confirm the container came up healthy and the original error is gone. Ideally

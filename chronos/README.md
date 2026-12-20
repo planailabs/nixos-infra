@@ -32,7 +32,7 @@ From the repository root:
 ./chronos.sh
 ```
 
-This runs `nixos-rebuild switch` targeting `root@chronos.plan.ai` on SSH port 22222.
+This runs `nixos-rebuild switch` targeting `root@chronos.s.planai.internal` on SSH port 22222.
 
 ## Notes
 

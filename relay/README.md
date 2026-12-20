@@ -19,4 +19,4 @@ Dedicated mac-mgmt relay server for plan.ai.
 ./relay.sh
 ```
 
-This runs `nixos-rebuild switch` targeting `root@relay.plan.ai`.
+This runs `nixos-rebuild switch` targeting `root@relay.s.planai.internal`.

@@ -41,4 +41,4 @@ From the repository root:
 ./logos.sh
 ```
 
-This runs `nixos-rebuild switch` targeting `root@logos.plan.ai`.
+This runs `nixos-rebuild switch` targeting `root@logos.s.planai.internal`.

@@ -69,7 +69,7 @@ The Codex OAuth credentials are **not** stored in the repo. The Codex CLI is in
 the host's `systemPackages`, so authenticate directly on the box:
 
 ```sh
-ssh root@codex.plan.ai
+ssh root@codex.si.plan.ai
 codex login        # writes /root/.codex/auth.json
 ```
 
@@ -118,5 +118,5 @@ From the repository root:
 ./codex.sh
 ```
 
-This runs `nixos-rebuild switch` targeting `root@codex.plan.ai`. After the first
+This runs `nixos-rebuild switch` targeting `root@codex.s.planai.internal`. After the first
 deploy, run `codex login` on the host to populate `/root/.codex/auth.json`.

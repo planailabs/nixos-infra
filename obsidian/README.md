@@ -19,7 +19,7 @@ Headless Obsidian plus two web front ends over the `plan-ai/knowledge` vault.
 `/etc/obsidian/mcp.env` (private submodule) — never in this repo:
 
 ```sh
-key=$(ssh root@obsidian.plan.ai 'sed -n "s/^MCP_AUTH_SECRET_KEY=//p" /etc/obsidian/mcp.env')
+key=$(ssh root@obsidian.si.plan.ai 'sed -n "s/^MCP_AUTH_SECRET_KEY=//p" /etc/obsidian/mcp.env')
 python3 - "$key" <<'PY'
 import base64, hashlib, hmac, json, sys, time
 
