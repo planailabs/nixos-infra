@@ -1,8 +1,9 @@
 { inputs, ... }:
 
 # boat.plan.ai: uptime monitoring where services are linked to the files that
-# define them (git.plan.ai/plan-ai/boat). Sign-in, the cookie secret and the
-# inference key are in private/boat.nix.
+# define them (git.plan.ai/plan-ai/boat). Sign-in (Google, plan.ai accounts),
+# the cookie secret and the inference key are in private/boat.nix. DNS:
+# boat.plan.ai is a proxied CNAME to uptime.si.plan.ai on Cloudflare.
 {
   imports = [ "${inputs.self.private}/boat.nix" ];
 
