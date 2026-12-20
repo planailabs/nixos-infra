@@ -1110,6 +1110,22 @@
         "url": "https://git.plan.ai/plan-ai/hugger"
       }
     },
+    "knowledge": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797801233,
+        "narHash": "sha256-FUi7IJQF45InxkMrpbbssL6aXxHz6/Dfc58y0WGyaYw=",
+        "ref": "refs/heads/main",
+        "rev": "8a90538d6a401914611c0662c631081dcee4a657",
+        "revCount": 319,
+        "type": "git",
+        "url": "ssh://git@git.plan.ai/plan-ai/knowledge"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.plan.ai/plan-ai/knowledge"
+      }
+    },
     "mac-mgmt": {
       "inputs": {
         "flake-utils": "flake-utils_7",
@@ -1912,6 +1928,7 @@
         "hippocampus": "hippocampus",
         "home-manager": "home-manager",
         "hugger": "hugger",
+        "knowledge": "knowledge",
         "mac-mgmt": "mac-mgmt",
         "memvault": "memvault",
         "memvault2": "memvault2",

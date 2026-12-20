@@ -5,6 +5,7 @@
     ./nginx.nix
     ./uptime-kuma.nix
     ./boat.nix
+    ./sops-mcp.nix
     ./cloudflared.nix
     ./knot.nix
   ];

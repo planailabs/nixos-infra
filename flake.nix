@@ -31,6 +31,8 @@
     boat.inputs.nixpkgs.follows = "nixpkgs";
     boat.inputs.rust-overlay.follows = "rust-overlay";
     boat.inputs.flake-utils.follows = "flake-utils";
+    knowledge.url = "git+ssh://git@git.plan.ai/plan-ai/knowledge";
+    knowledge.flake = false;
     plan-ai-cloud.url = "git+ssh://git@git.plan.ai/plan-ai/cloud?submodules=1";
     plan-ai-cloud.inputs.nixpkgs.follows = "nixpkgs";
     plan-ai-cloud.inputs.rust-overlay.follows = "rust-overlay";
