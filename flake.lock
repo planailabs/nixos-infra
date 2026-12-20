@@ -58,11 +58,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797785306,
-        "narHash": "sha256-e5o1PLPAjWQJQ6tksgkvjAcKICEJ2+amSpEhV4CSZ3Y=",
+        "lastModified": 1797789234,
+        "narHash": "sha256-/9qyzRKpohMxB15MPe9KRfxziIk+zeMtwIQvPXqyQNY=",
         "ref": "refs/heads/trunk",
-        "rev": "b575160c1a35b66cd927410c57f740dba85723e4",
-        "revCount": 38,
+        "rev": "af2448be2330692c4b8202ab45fa7af0f0fce202",
+        "revCount": 40,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/boat"
