@@ -75,7 +75,7 @@ in
 
     buildMachines = [
       {
-        hostName = "aarch64.plan.ai";
+        hostName = "aarch64.si.plan.ai";
         systems = [ "aarch64-linux" "armv7l-linux" "armv6l-linux" ];
         maxJobs = 4;
         supportedFeatures = [ "nixos-test" "big-parallel" ];

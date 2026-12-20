@@ -187,7 +187,7 @@ Do these once, before launching anything; each one otherwise costs a full build 
 
 ### Building for aarch64 (`aarch64.sh` and `pi.sh`)
 
-Derivations for `aarch64-linux` cannot be built on an x86_64 host; they need a remote builder. `deploy/default.nix` registers `aarch64.plan.ai` as a `buildMachine`, but that only helps on that host. On the machine running this skill, supply the builder explicitly:
+Derivations for `aarch64-linux` cannot be built on an x86_64 host; they need a remote builder. `deploy/default.nix` registers `aarch64.si.plan.ai` as a `buildMachine`, but that only helps on that host. On the machine running this skill, supply the builder explicitly:
 
 ```bash
 --builders 'ssh-ng://root@aarch64.si.plan.ai aarch64-linux - 4 1 nixos-test,big-parallel'
