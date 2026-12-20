@@ -4,6 +4,7 @@
     inputs.common.nixosModules.hcloud_base
     ./nginx.nix
     ./uptime-kuma.nix
+    ./boat.nix
     ./cloudflared.nix
     ./knot.nix
   ];

@@ -27,6 +27,10 @@
     plan-ai-chat.url = "git+ssh://git@git.plan.ai/plan-ai/chat?submodules=1";
     # The cloud console, for the fleet's image registry — cloud-images serves
     # the simplestreams tree the regions pull from.
+    boat.url = "git+ssh://git@git.plan.ai/plan-ai/boat?submodules=1";
+    boat.inputs.nixpkgs.follows = "nixpkgs";
+    boat.inputs.rust-overlay.follows = "rust-overlay";
+    boat.inputs.flake-utils.follows = "flake-utils";
     plan-ai-cloud.url = "git+ssh://git@git.plan.ai/plan-ai/cloud?submodules=1";
     plan-ai-cloud.inputs.nixpkgs.follows = "nixpkgs";
     plan-ai-cloud.inputs.rust-overlay.follows = "rust-overlay";
@@ -527,8 +531,10 @@
         specialArgs = {inherit inputs outputs;};
         modules = [
           mkg-mod.nixosModules.yggdrasil
+          inputs.boat.nixosModules.boat
           ./uptime
           { nixpkgs.overlays = [
+            inputs.boat.overlays.default
             (import ./pkgs/overlay.nix)
           ]; }
         ];
