@@ -95,19 +95,19 @@ Every configuration in the flake should either have a deploy script here or be a
 
 | Script | Target | Notes |
 |---|---|---|
-| `sh chronos.sh` | chronos.plan.ai | via port 22222 |
-| `sh logos.sh` | logos.plan.ai | |
-| `sh atlas.sh` | atlas.plan.ai | `boot`, not `switch` |
-| `sh aarch64.sh` | aarch64.plan.ai | needs a remote builder, see below |
-| `sh omen.sh` | omen.plan.ai | `exec sh odysseus.sh` |
-| `sh odysseus.sh` | omen.plan.ai | same host, config `odysseus`; `boot` |
+| `sh chronos.sh` | chronos.si.plan.ai | via port 22222 |
+| `sh logos.sh` | logos.si.plan.ai | |
+| `sh atlas.sh` | atlas.si.plan.ai | `boot`, not `switch` |
+| `sh aarch64.sh` | aarch64.si.plan.ai | needs a remote builder, see below |
+| `sh omen.sh` | omen.si.plan.ai | `exec sh odysseus.sh` |
+| `sh odysseus.sh` | omen.si.plan.ai | same host, config `odysseus`; `boot` |
 | `sh peira.sh` | peira.plan.ai | |
-| `sh metis.sh` | metis.plan.ai | |
+| `sh metis.sh` | metis.si.plan.ai | |
 | `sh obsidian.sh` | obsidian.plan.ai | |
-| `sh webapp.sh` | webapp.plan.ai | webapp.agency (was `agency.sh`) |
-| `sh webapp-harbor.sh` | webapp-harbor.plan.ai | |
+| `sh webapp.sh` | agency-server.webapp.agency | webapp.agency (was `agency.sh`) |
+| `sh webapp-harbor.sh` | harbor.webapp.agency | |
 | `sh harbor.sh` | harbor.plan.ai | |
-| `sh memvault2.sh` | memvault2.plan.ai | |
+| `sh memvault2.sh` | memvault2.si.plan.ai | |
 | `sh redream.sh` | redream.plan.ai | |
 | `sh sccache.sh` | sccache.plan.ai | |
 | `sh relay.sh` | relay.plan.ai | |
@@ -116,14 +116,14 @@ Every configuration in the flake should either have a deploy script here or be a
 | `sh uptime.sh` | uptime.plan.ai | |
 | `sh scanner.sh` | scanner.plan.ai | hosts the rustnmap API |
 | `sh mmrcd.sh` | mmrcd.plan.ai | |
-| `sh cloud-images.sh` | cloud-images.plan.ai | |
+| `sh cloud-images.sh` | cloud-images.si.plan.ai | |
 | `sh hippocampus.sh` | hippocampus.plan.ai | |
 | `sh hugger.sh` | hugger-omen.plan.ai | lives on the omen box |
 | `sh hugger-amo.sh` | hugger-amo.plan.ai | |
 | `sh hugger-hetzner.sh` | hugger-hetzner.plan.ai | |
-| `sh hyperion.sh` | hyperion.plan.ai | `boot`, not `switch` |
+| `sh hyperion.sh` | hyperion.si.plan.ai | `boot`, not `switch` |
 | `sh codex.sh` | codex.plan.ai | |
-| `sh pi.sh` | 200:7ef6:…:fdd9 | home-pi, Yggdrasil IPv6; builds on `aarch64.plan.ai` |
+| `sh pi.sh` | 200:7ef6:…:fdd9 | home-pi, Yggdrasil IPv6; builds on `aarch64.si.plan.ai` |
 
 ### Suggested batching
 
@@ -139,7 +139,7 @@ Every configuration in the flake should either have a deploy script here or be a
 
 Always include `relay.sh` and `peira-relay.sh` in the update workflow. Run them after the other batches unless the user explicitly asks to deploy a relay earlier or only deploy a relay. Treat relay deployment failures like any other deploy failure: inspect the first real Nix/build/SSH error, apply the minimal fix, and re-run only the failed relay script after successful servers have already completed.
 
-`pi.sh` is the odd one out: it builds by delegating to `aarch64.plan.ai` (`--build-host`) and targets a Yggdrasil IPv6 address, so it needs both the builder and the Pi's mesh route to be up. Expect it to be the most fragile; treat failure like any other and report it.
+`pi.sh` is the odd one out: it builds by delegating to `aarch64.si.plan.ai` (`--build-host`) and targets a Yggdrasil IPv6 address, so it needs both the builder and the Pi's mesh route to be up. Expect it to be the most fragile; treat failure like any other and report it.
 
 ### Running deploys from an agent host (reagent)
 
@@ -176,7 +176,7 @@ Do these once, before launching anything; each one otherwise costs a full build 
 - **Seed `known_hosts` for every target**, or the deploy dies with `Host key verification failed` *after* a long build:
 
   ```bash
-  for h in mmrcd.plan.ai cloud-images.plan.ai hippocampus.plan.ai codex.plan.ai hugger-hetzner.plan.ai; do
+  for h in mmrcd.plan.ai cloud-images.si.plan.ai hippocampus.plan.ai codex.plan.ai hugger-hetzner.plan.ai; do
     ssh-keyscan -T 10 -t ed25519,rsa "$h" >> ~/.ssh/known_hosts 2>/dev/null
   done
   ```
@@ -190,7 +190,7 @@ Do these once, before launching anything; each one otherwise costs a full build 
 Derivations for `aarch64-linux` cannot be built on an x86_64 host; they need a remote builder. `deploy/default.nix` registers `aarch64.plan.ai` as a `buildMachine`, but that only helps on that host. On the machine running this skill, supply the builder explicitly:
 
 ```bash
---builders 'ssh-ng://root@aarch64.plan.ai aarch64-linux - 4 1 nixos-test,big-parallel'
+--builders 'ssh-ng://root@aarch64.si.plan.ai aarch64-linux - 4 1 nixos-test,big-parallel'
 ```
 
 If you see hundreds of these, the builder was not used:
@@ -233,7 +233,7 @@ If any deploy fails:
 Not every failed deploy is a build error, and treating a dead host like a broken package wastes a whole run. Classify the first real error before fixing anything:
 
 - **Outage — the host is unreachable.** Look for `No route to host`, `Connection timed out`, or SSH connect failures *after* a successful build. Do not touch the repo. Check whether the host is actually down (try the address directly, check the route), report it as an outage with the evidence, and move on to the remaining servers. Do not retry a dead host three times.
-  - A hostname resolving to a *server-local* address is a common cause: if `omen.plan.ai` resolves only to an address inside its own /64, the route fails and `tracepath6` dies with `!H` at the last hop. That is a DNS/address or host problem, not ours.
+  - A hostname resolving to a *server-local* address is a common cause: if `omen.si.plan.ai` resolves only to an address inside its own /64, the route fails and `tracepath6` dies with `!H` at the last hop. That is a DNS/address or host problem, not ours.
   - A hostname resolving to a **Cloudflare** address (e.g. `2606:4700:…`) will never have port 22 open. Report it as a misconfigured record.
 - **Environment — our user lacks a privilege.** The `--builders` / `trusted-users` case above. Not fixable in the repo; report the one-line change needed.
 - **Build failure — a derivation or evaluation error.** Only this goes through the 3-attempt fix cycle below: `error:`, `Cannot build …`, `attribute … not found`, `while evaluating`, `build of … failed`, followed by the first project-owned source path.
