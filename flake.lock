@@ -975,11 +975,11 @@
         "xzar": "xzar"
       },
       "locked": {
-        "lastModified": 1798158407,
-        "narHash": "sha256-AUn7Yh8OfPidTGtv7yBvIvFtolw1fmAregUSbzlnMmk=",
+        "lastModified": 1798243455,
+        "narHash": "sha256-o40x6LwWPlh8b7yohpZ8ogcHlYZFGBLRe8QkZ5Ib5Qk=",
         "ref": "refs/heads/trunk",
-        "rev": "84bbceb44311eb1645f7ca7e3e36f12d45a10a86",
-        "revCount": 367,
+        "rev": "eb6824cc762a2a7dcd9d265ab387376764a75079",
+        "revCount": 368,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/harbor"
@@ -994,11 +994,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797933450,
-        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
         "type": "github"
       },
       "original": {
@@ -1068,11 +1068,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798081427,
-        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
+        "lastModified": 1798249372,
+        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
         "type": "github"
       },
       "original": {
@@ -1097,11 +1097,11 @@
         "xzar": "xzar_3"
       },
       "locked": {
-        "lastModified": 1797983324,
-        "narHash": "sha256-K7PPnFu9uH6QZAFl/5GQCZGEh+pcu9+EItz7FT9sWkI=",
+        "lastModified": 1798242671,
+        "narHash": "sha256-nk0fDBQHvogFj5aNVBbV5Z9guzUfevYd0UPK3EadCDA=",
         "ref": "refs/heads/trunk",
-        "rev": "855ac3600c33471e53d230040bfb0381822846d3",
-        "revCount": 148,
+        "rev": "490f974fbd527ac48784d417fda4b78efdb3272b",
+        "revCount": 150,
         "type": "git",
         "url": "https://git.plan.ai/plan-ai/hugger"
       },
@@ -1113,11 +1113,11 @@
     "knowledge": {
       "flake": false,
       "locked": {
-        "lastModified": 1798136392,
-        "narHash": "sha256-apTVns7iPvx+8wB9K/q1JwZycgliXDoKwgKi+LiBOaM=",
+        "lastModified": 1798222856,
+        "narHash": "sha256-6NgI7wnNy+7fDUsq25fXNfn6Z8Dk+nrGQOBBh0AcK1s=",
         "ref": "refs/heads/main",
-        "rev": "eae7a065cc10effd5298b1df3f0a86b1f03a7d7e",
-        "revCount": 323,
+        "rev": "23076b9b3955d0f80576c3bae6bc8961cc544bfa",
+        "revCount": 324,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/knowledge"
       },
@@ -1141,11 +1141,11 @@
         "xzar": "xzar_4"
       },
       "locked": {
-        "lastModified": 1798161062,
-        "narHash": "sha256-DvmexElDCbDkDKvahjSOB0vToag9WJBIWzFLSO0oxws=",
+        "lastModified": 1798248395,
+        "narHash": "sha256-8d7NuhR/3/UqZbfakoYZgbcAeuNIicMAnh99JxZF3o4=",
         "ref": "refs/heads/trunk",
-        "rev": "d80c9106f2bedc6fc500462971e2163dc0d3eafa",
-        "revCount": 2701,
+        "rev": "fc239ec89f01358716ec99756b21da214ea70ddd",
+        "revCount": 2702,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@git.plan.ai/plan-ai/mac-mgmt"
@@ -1204,11 +1204,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798158181,
-        "narHash": "sha256-xj6J0FMUuQNat0xZkXXz64L5LeyCANq1FGA4tQT2b4Y=",
+        "lastModified": 1798247030,
+        "narHash": "sha256-xHh1Z7QR9K1YQ0xT8m2cAspGNwPsoptfLnMXuFMsgzs=",
         "ref": "refs/heads/trunk",
-        "rev": "8a1d88bcddc690f351b2b3b6c1581064520e8bc6",
-        "revCount": 825,
+        "rev": "aba74341d46331e8993f93c6e97f181f35982409",
+        "revCount": 826,
         "submodules": true,
         "type": "git",
         "url": "https://git.plan.ai/plan-ai/memvault"
@@ -1547,11 +1547,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -2062,11 +2062,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798141607,
-        "narHash": "sha256-+iYIytyKcriYO5+NlCPa9pNllYLcE+hQg0rSODPBGrI=",
+        "lastModified": 1798188568,
+        "narHash": "sha256-zR9G53h4TAvsmN52sMBS+rL/vtlmomckxqg9Fj0D1aY=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "d4c16057e15ae2f8bb7111d065bdbb6cd50dfae3",
+        "rev": "cd348bd66904e06aa4b086710f02488146d47b65",
         "type": "github"
       },
       "original": {
